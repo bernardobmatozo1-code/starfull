@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-PT" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -70,7 +70,7 @@
           </span>
           <span id="server-status-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 inline-flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-slate-400 animate-pulse"></span>
-            Verificando status...
+            A verificar estado...
           </span>
         </div>
 
@@ -78,7 +78,7 @@
           Bem-vindo ao <span class="text-indigo-400">StarFull</span>
         </h1>
         <p class="text-slate-400 text-base md:text-lg max-w-2xl mx-auto mb-8">
-          Conecte-se com a comunidade no Java ou Bedrock, acompanhe os eventos e use nossas ferramentas rápidas de survival direto pelo navegador.
+          Liga-te à comunidade no Java ou Bedrock, acompanha os eventos e usa as nossas ferramentas rápidas de survival direto no navegador.
         </p>
 
         <!-- IP / Porta Cards -->
@@ -132,7 +132,7 @@
               <span class="text-xs text-slate-400">03/01/2027 • 18:00 (Brasília)</span>
             </div>
             <h3 class="text-xl font-bold text-white mb-2">Evento de Ano Novo</h3>
-            <p class="text-sm text-slate-400 mb-5">Prepare-se para a virada especial da comunidade no StarFull.</p>
+            <p class="text-sm text-slate-400 mb-5">Prepara-te para a virada especial da comunidade no StarFull.</p>
 
             <div id="countdown" class="grid grid-cols-4 gap-2 text-center">
               <div class="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800">
@@ -158,12 +158,12 @@
           <div class="glass rounded-2xl p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">Todo dia</span>
+                <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">Todos os dias</span>
                 <span class="text-xs text-slate-400">17:50 (Brasília)</span>
               </div>
               <h3 class="text-xl font-bold text-white mb-2">Eventos Diários</h3>
               <p class="text-sm text-slate-400 mb-4">
-                Todos os dias às <strong class="text-white">17:50</strong> rolam eventos e dinâmicas para a galera. Fique de olho nos avisos do Discord para não perder.
+                Todos os dias às <strong class="text-white">17:50</strong> há eventos e dinâmicas para a malta. Fica atento aos avisos do Discord para não perderes.
               </p>
             </div>
             <a href="https://discord.com/invite/D8A97v83jQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
@@ -182,7 +182,7 @@
           <i class="fa-solid fa-screwdriver-wrench text-indigo-400"></i>
           Ferramentas para Players
         </h2>
-        <p class="text-slate-400 text-sm mb-6">Tudo rápido e leve, direto no seu navegador.</p>
+        <p class="text-slate-400 text-sm mb-6">Tudo rápido e leve, direto no teu navegador.</p>
 
         <!-- Abas -->
         <div class="flex flex-wrap gap-2 mb-6">
@@ -203,7 +203,7 @@
         <!-- Aba 1: Nether <-> Overworld -->
         <div id="tab-nether" class="tab-panel glass rounded-2xl p-6">
           <h3 class="text-lg font-bold text-white mb-1">Calculadora Nether ↔ Overworld</h3>
-          <p class="text-xs text-slate-400 mb-5">Digite em qualquer lado para converter X e Z automaticamente (proporção 1:8).</p>
+          <p class="text-xs text-slate-400 mb-5">Escreve em qualquer lado para converter X e Z automaticamente (proporção 1:8).</p>
           <div class="grid sm:grid-cols-2 gap-6">
             <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800">
               <div class="text-sm font-semibold text-emerald-400 mb-3"><i class="fa-solid fa-earth-americas mr-1"></i> Overworld</div>
@@ -234,7 +234,7 @@
         <!-- Aba 2: Conversor de Packs / Shulkers -->
         <div id="tab-packs" class="tab-panel hidden glass rounded-2xl p-6">
           <h3 class="text-lg font-bold text-white mb-1">Conversor de Packs &amp; Shulkers</h3>
-          <p class="text-xs text-slate-400 mb-5">Digite a quantidade total de blocos ou itens para saber quanto espaço vai precisar.</p>
+          <p class="text-xs text-slate-400 mb-5">Introduz a quantidade total de blocos ou itens para saberes quanto espaço vais precisar.</p>
           <div class="flex flex-wrap items-end gap-4 mb-6">
             <label class="text-xs text-slate-400 flex-1 min-w-[180px]">Quantidade de itens
               <input id="pack-total" type="number" min="0" value="1728" oninput="calcularPacks()" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-indigo-500" />
@@ -285,7 +285,7 @@
         <!-- Aba 4: Checklist de Farm / Projeto -->
         <div id="tab-checklist" class="tab-panel hidden glass rounded-2xl p-6">
           <h3 class="text-lg font-bold text-white mb-1">Checklist de Farm / Projeto</h3>
-          <p class="text-xs text-slate-400 mb-4">Tudo o que você adicionar fica salvo automaticamente no seu navegador.</p>
+          <p class="text-xs text-slate-400 mb-4">Tudo o que adicionares fica guardado automaticamente no teu navegador.</p>
           <form onsubmit="adicionarItem(event)" class="flex gap-2 mb-4">
             <input id="check-input" type="text" placeholder="Ex: 5 packs de vidro, 12 funis..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500" />
             <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-4 py-2 rounded-xl transition">Adicionar</button>
@@ -306,14 +306,14 @@
         <div class="space-y-3">
           <details class="glass rounded-xl p-4 group">
             <summary class="font-semibold text-white cursor-pointer flex justify-between items-center list-none">
-              Como entro pelo celular (Bedrock)?
+              Como entro pelo telemóvel (Bedrock)?
               <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
             </summary>
-            <p class="text-sm text-slate-400 mt-3">Clique no botão "Abrir no Bedrock" no topo do site ou adicione manualmente com o IP <code class="text-indigo-300">starfull.mcsh.gg</code> e a porta <code class="text-indigo-300">19132</code>.</p>
+            <p class="text-sm text-slate-400 mt-3">Clica no botão "Abrir no Bedrock" no topo do site ou adiciona manualmente com o IP <code class="text-indigo-300">starfull.mcsh.gg</code> e a porta <code class="text-indigo-300">19132</code>.</p>
           </details>
           <details class="glass rounded-xl p-4 group">
             <summary class="font-semibold text-white cursor-pointer flex justify-between items-center list-none">
-              Dá para jogar no PC (Java) e no celular juntos?
+              Dá para jogar no PC (Java) e no telemóvel juntos?
               <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
             </summary>
             <p class="text-sm text-slate-400 mt-3">Sim! O StarFull tem suporte Java + Bedrock usando o mesmo endereço <code class="text-indigo-300">starfull.mcsh.gg</code>.</p>
@@ -327,10 +327,10 @@
           </details>
           <details class="glass rounded-xl p-4 group">
             <summary class="font-semibold text-white cursor-pointer flex justify-between items-center list-none">
-              Meu checklist de farm some se eu fechar a aba?
+              A minha checklist de farm desaparece se fechar o separador?
               <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
             </summary>
-            <p class="text-sm text-slate-400 mt-3">Não. Ele fica salvo no armazenamento local do seu próprio navegador (desde que você não limpe os dados do site).</p>
+            <p class="text-sm text-slate-400 mt-3">Não. Fica guardada no armazenamento local do teu próprio navegador (desde que não limpes os dados do site).</p>
           </details>
         </div>
       </div>
@@ -373,32 +373,88 @@
       cb();
     }
 
-    // Status do Servidor (API Java mcsrvstat.us)
+    // Status do Servidor (mcapi.us primeiro, com fallback para mcsrvstat)
+    async function fetchJsonComTimeout(url, ms = 4500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), ms);
+      try {
+        const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function aplicarOnline(badge, detail, online, max, versao, fonte) {
+      const qtd = typeof online === "number" ? online : 0;
+      const cap = typeof max === "number" && max > 0 ? max : "?";
+      badge.className = "text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 inline-flex items-center gap-2";
+      badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Online • ${qtd}/${cap} players`;
+      const partes = [];
+      if (versao) partes.push(`Versão: ${versao}`);
+      partes.push(`Via ${fonte}`);
+      detail.textContent = partes.join(" • ");
+    }
+
     async function verificarStatus() {
       const badge = document.getElementById("server-status-badge");
       const detail = document.getElementById("server-status-detail");
+
+      // 1) Prioridade: mcapi.us (a única que respondeu online)
       try {
-        const res = await fetch("https://api.mcsrvstat.us/3/starfull.mcsh.gg");
-        if (!res.ok) throw new Error("Falha");
-        const data = await res.json();
-        if (data.online) {
-          const online = data.players ? data.players.online : 0;
-          const max = data.players ? data.players.max : "?";
-          badge.className = "text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 inline-flex items-center gap-2";
-          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Online • ${online}/${max} players`;
-          if (data.version) detail.textContent = `Versão detectada: ${data.version}`;
-        } else {
-          badge.className = "text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 inline-flex items-center gap-2";
-          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Status indisponível agora`;
-          detail.textContent = "Não foi possível confirmar pela API — tente entrar direto pelo IP.";
+        const altData = await fetchJsonComTimeout("https://mcapi.us/server/status?ip=starfull.mcsh.gg&port=19132");
+        if (altData && altData.online) {
+          aplicarOnline(
+            badge,
+            detail,
+            altData.players && altData.players.now,
+            altData.players && altData.players.max,
+            altData.server && altData.server.name,
+            "mcapi.us"
+          );
+          return;
         }
-      } catch (e) {
-        badge.className = "text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 inline-flex items-center gap-2";
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Status indisponível`;
-        detail.textContent = "Não foi possível verificar agora — tente entrar direto pelo IP.";
-      }
+      } catch (_) {}
+
+      // 2) Fallback: Java via mcsrvstat
+      try {
+        const javaData = await fetchJsonComTimeout("https://api.mcsrvstat.us/3/starfull.mcsh.gg");
+        if (javaData && javaData.online) {
+          aplicarOnline(
+            badge,
+            detail,
+            javaData.players && javaData.players.online,
+            javaData.players && javaData.players.max,
+            javaData.version || (javaData.protocol && javaData.protocol.name),
+            "Java"
+          );
+          return;
+        }
+      } catch (_) {}
+
+      // 3) Fallback: Bedrock (porta 19132) via mcsrvstat
+      try {
+        const bedData = await fetchJsonComTimeout("https://api.mcsrvstat.us/bedrock/3/starfull.mcsh.gg:19132");
+        if (bedData && bedData.online) {
+          aplicarOnline(
+            badge,
+            detail,
+            bedData.players && bedData.players.online,
+            bedData.players && bedData.players.max,
+            bedData.version,
+            "Bedrock :19132"
+          );
+          return;
+        }
+      } catch (_) {}
+
+      badge.className = "text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 inline-flex items-center gap-2";
+      badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Estado indisponível no momento`;
+      detail.textContent = "A API não respondeu agora — se o servidor estiver online, entra direto por starfull.mcsh.gg (porta 19132 no Bedrock).";
     }
     verificarStatus();
+    setInterval(verificarStatus, 60000);
 
     // Contador regressivo para 03/01/2027 às 18:00 (Horário de Brasília -03:00)
     const alvoEvento = new Date("2027-01-03T18:00:00-03:00").getTime();
