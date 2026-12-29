@@ -3,623 +3,530 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StarFull — Servidor Minecraft Bedrock | Oficial</title>
-  <meta name="description" content="Site oficial do servidor StarFull (Minecraft Bedrock 1.21+ / Crossplay). IP: starfull.mcsh.gg | Porta: 19132. Eventos diários às 17:50 e Evento de Ano Novo dia 03/01/2027." />
-  <meta name="keywords" content="StarFull, Minecraft Bedrock, Crossplay, Servidor Minecraft, Eventos Minecraft, Calculadora Nether, Discord StarFull" />
-  <meta name="theme-color" content="#020617" />
-
-  <!-- Favicon Oficial do StarFull -->
+  <title>StarFull — Servidor Minecraft Java + Bedrock</title>
+  <meta name="description" content="Site oficial do servidor StarFull (Minecraft Java + Bedrock). IP starfull.mcsh.gg, porta Bedrock 19132, status em tempo real, eventos e ferramentas para players." />
   <link rel="icon" type="image/png" href="https://cdn.discordapp.com/icons/1556361913003155578/651e54690e20f6c47b488b864aeeec0c.png?size=2048" />
-  <link rel="apple-touch-icon" href="https://cdn.discordapp.com/icons/1556361913003155578/651e54690e20f6c47b488b864aeeec0c.png?size=2048" />
-
-  <!-- Google Fonts: Inter e Outfit -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            display: ['Outfit', 'Inter', 'system-ui', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-
-  <!-- Variáveis CSS (:root) para fácil ajuste de tema/acento harmônico ao ícone -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     :root {
-      --sf-bg: #020617;           /* slate-950 */
-      --sf-accent: #6366f1;       /* indigo-500 (padrão espacial) */
-      --sf-accent-2: #22d3ee;     /* cyan-400 */
-      --sf-glow: rgba(99, 102, 241, 0.35);
+      --bg: #020617;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.15);
     }
-
     body {
-      background-color: var(--sf-bg);
+      background-color: var(--bg);
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-
-    .sf-logo-glow {
-      box-shadow: 0 0 36px -6px var(--sf-glow), 0 0 12px -2px var(--sf-glow);
-      border-color: var(--sf-accent);
+    .glass {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.12);
     }
-
-    .sf-accent-text {
-      color: var(--sf-accent-2);
+    .glow {
+      box-shadow: 0 0 40px rgba(99, 102, 241, 0.25);
     }
-
-    .sf-accent-border {
-      border-color: color-mix(in srgb, var(--sf-accent) 40%, transparent);
-    }
-
-    .sf-theme-dot {
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .sf-theme-dot:hover {
-      transform: scale(1.15);
-    }
-
-    .sf-theme-dot.active {
-      box-shadow: 0 0 0 2px #020617, 0 0 0 4px #ffffff;
+    .tab-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
     }
   </style>
 </head>
-<body class="text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-indigo-500 selection:text-white">
+<body class="min-h-screen flex flex-col">
 
-  <!-- Plano de fundo espacial / noturno refinado -->
-  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
-    <div id="bg-glow-1" class="absolute -top-40 -left-32 w-[28rem] h-[28rem] rounded-full blur-[110px] opacity-25 transition-colors duration-500" style="background-color: var(--sf-accent);"></div>
-    <div id="bg-glow-2" class="absolute top-1/3 -right-32 w-[26rem] h-[26rem] rounded-full blur-[110px] opacity-20 transition-colors duration-500" style="background-color: var(--sf-accent-2);"></div>
-    <div class="absolute bottom-0 left-1/4 w-[24rem] h-[24rem] bg-indigo-900/25 rounded-full blur-[100px]"></div>
-    <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(148,163,184,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.04)_1px,transparent_1px)] bg-[size:48px_48px]"></div>
-  </div>
-
-  <!-- Toast de Feedback (substitui alert()) -->
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900/95 border border-indigo-500/40 text-slate-100 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm font-medium backdrop-blur-md">
-    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400">
-      <i class="fa-solid fa-check text-xs"></i>
-    </span>
-    <span id="toast-message">Copiado com sucesso!</span>
-  </div>
-
-  <!-- 1. Navbar Fixa -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-lg">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#inicio" class="flex items-center gap-3 group">
-        <img
-          src="https://cdn.discordapp.com/icons/1556361913003155578/651e54690e20f6c47b488b864aeeec0c.png?size=2048"
-          onerror="this.onerror=null;this.src='https://placehold.co/64x64/1e1b4b/818cf8?text=SF';"
-          alt="Ícone oficial do StarFull"
-          class="w-9 h-9 rounded-xl object-cover border border-indigo-400/50 shadow-md group-hover:scale-105 transition-transform"
-        />
-        <span class="font-display font-bold text-xl tracking-tight text-white">
-          Star<span class="sf-accent-text">Full</span>
-        </span>
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 glass border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <img src="https://cdn.discordapp.com/icons/1556361913003155578/651e54690e20f6c47b488b864aeeec0c.png?size=2048" alt="Ícone StarFull" class="w-9 h-9 rounded-xl border border-indigo-500/40 group-hover:scale-105 transition" />
+        <span class="font-bold text-lg tracking-tight text-white">StarFull</span>
       </a>
-
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-        <a href="#inicio" class="hover:text-white transition-colors">Início</a>
-        <a href="#eventos" class="hover:text-white transition-colors">Eventos</a>
-        <a href="#calculadora" class="hover:text-white transition-colors">Calculadora Nether</a>
-        <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#eventos" class="hover:text-white transition">Eventos</a>
+        <a href="#ferramentas" class="hover:text-white transition">Ferramentas</a>
+        <a href="#faq" class="hover:text-white transition">Dúvidas</a>
       </nav>
-
-      <div class="flex items-center gap-2.5">
-        <!-- Seletor sutil de tom de destaque -->
-        <div class="hidden sm:flex items-center gap-1.5 px-2 py-1.5 rounded-full bg-slate-900/80 border border-slate-800" title="Ajustar cor de destaque">
-          <button type="button" data-theme="indigo" aria-label="Tema Índigo" class="sf-theme-dot active w-3.5 h-3.5 rounded-full bg-indigo-500"></button>
-          <button type="button" data-theme="cyan" aria-label="Tema Ciano" class="sf-theme-dot w-3.5 h-3.5 rounded-full bg-cyan-400"></button>
-          <button type="button" data-theme="violet" aria-label="Tema Violeta" class="sf-theme-dot w-3.5 h-3.5 rounded-full bg-violet-500"></button>
-          <button type="button" data-theme="amber" aria-label="Tema Dourado" class="sf-theme-dot w-3.5 h-3.5 rounded-full bg-amber-400"></button>
-        </div>
-
-        <a href="https://discord.com/invite/D8A97v83jQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-all shadow-lg shadow-indigo-500/20 active:scale-95">
-          <i class="fa-brands fa-discord"></i>
-          <span class="hidden sm:inline">Discord</span>
-        </a>
-
-        <button id="menu-toggle" type="button" aria-label="Abrir menu" class="md:hidden p-2 rounded-xl border border-slate-700 text-slate-300 hover:text-white hover:border-indigo-400/60 transition-colors">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- Menu Mobile -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-950/95 px-4 py-3 space-y-1 text-sm font-medium">
-      <a href="#inicio" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-900">Início</a>
-      <a href="#eventos" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-900">Eventos</a>
-      <a href="#calculadora" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-900">Calculadora Nether</a>
-      <a href="#faq" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-900">FAQ</a>
+      <a href="https://discord.com/invite/D8A97v83jQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-4 py-2 rounded-xl transition">
+        <i class="fa-brands fa-discord"></i>
+        <span>Discord</span>
+      </a>
     </div>
   </header>
 
-  <main>
-    <!-- 2. Hero Section -->
-    <section id="inicio" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-20 md:pb-24">
-      <div class="flex flex-col items-center text-center max-w-3xl mx-auto space-y-6">
-        <!-- Badge -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-400/30 text-indigo-200 text-xs sm:text-sm font-semibold">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Minecraft Bedrock 1.21+ / Crossplay
+  <main class="flex-1">
+    <!-- Hero -->
+    <section class="relative overflow-hidden py-16 md:py-24 px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-block mb-6 relative">
+          <div class="absolute inset-0 bg-indigo-500/30 blur-2xl rounded-full"></div>
+          <img src="https://cdn.discordapp.com/icons/1556361913003155578/651e54690e20f6c47b488b864aeeec0c.png?size=2048" alt="StarFull" class="relative w-24 h-24 md:w-28 md:h-28 rounded-2xl border border-indigo-400/40 glow mx-auto" />
         </div>
 
-        <!-- Logo Oficial em Destaque com Glow -->
-        <div class="relative pt-2">
-          <img
-            id="hero-logo"
-            src="https://cdn.discordapp.com/icons/1556361913003155578/651e54690e20f6c47b488b864aeeec0c.png?size=2048"
-            onerror="this.onerror=null;this.src='https://placehold.co/256x256/1e1b4b/818cf8?text=StarFull';"
-            alt="Logo oficial do servidor StarFull"
-            class="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl object-cover border-2 sf-logo-glow transition-all duration-300"
-          />
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+            Java + Bedrock • Crossplay
+          </span>
+          <span id="server-status-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 inline-flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-slate-400 animate-pulse"></span>
+            Verificando status...
+          </span>
         </div>
 
-        <!-- Título & Descrição -->
-        <h1 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white leading-tight">
-          Bem-vindo ao <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-indigo-200">StarFull</span>
+        <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-4">
+          Bem-vindo ao <span class="text-indigo-400">StarFull</span>
         </h1>
-
-        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-          Um servidor comunitário de Minecraft Bedrock feito para quem curte survival, desafios em grupo e eventos diários com a galera. Entre agora e faça parte da nossa história!
+        <p class="text-slate-400 text-base md:text-lg max-w-2xl mx-auto mb-8">
+          Conecte-se com a comunidade no Java ou Bedrock, acompanhe os eventos e use nossas ferramentas rápidas de survival direto pelo navegador.
         </p>
 
-        <!-- Botões de Ação -->
-        <div class="w-full pt-2 flex flex-wrap items-center justify-center gap-3">
-          <a href="minecraft://?addExternalServer=StarFull|starfull.mcsh.gg:19132" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm sm:text-base transition-all shadow-lg shadow-emerald-500/20 active:scale-95">
-            <i class="fa-solid fa-play"></i>
-            Jogar Agora
-          </a>
+        <!-- IP / Porta Cards -->
+        <div class="grid sm:grid-cols-2 gap-3 max-w-xl mx-auto mb-6">
+          <button onclick="copiarTexto('starfull.mcsh.gg', 'ip-feedback')" class="glass hover:border-indigo-500/60 rounded-2xl p-4 text-left transition group">
+            <div class="text-xs text-slate-400 mb-1 flex items-center justify-between">
+              <span>IP (Java e Bedrock)</span>
+              <i class="fa-regular fa-copy text-slate-500 group-hover:text-indigo-400"></i>
+            </div>
+            <div class="font-mono font-bold text-white text-lg">starfull.mcsh.gg</div>
+            <div id="ip-feedback" class="text-xs text-emerald-400 h-4 mt-1"></div>
+          </button>
 
-          <a href="https://discord.com/invite/D8A97v83jQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm sm:text-base transition-all shadow-lg shadow-indigo-500/20 active:scale-95">
-            <i class="fa-brands fa-discord"></i>
+          <button onclick="copiarTexto('19132', 'port-feedback')" class="glass hover:border-indigo-500/60 rounded-2xl p-4 text-left transition group">
+            <div class="text-xs text-slate-400 mb-1 flex items-center justify-between">
+              <span>Porta (Bedrock)</span>
+              <i class="fa-regular fa-copy text-slate-500 group-hover:text-indigo-400"></i>
+            </div>
+            <div class="font-mono font-bold text-white text-lg">19132</div>
+            <div id="port-feedback" class="text-xs text-emerald-400 h-4 mt-1"></div>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="minecraft://?addExternalServer=StarFull|starfull.mcsh.gg:19132" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-5 py-3 rounded-xl transition">
+            <i class="fa-solid fa-gamepad"></i>
+            Abrir no Bedrock
+          </a>
+          <a href="https://discord.com/invite/D8A97v83jQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 glass hover:border-indigo-500/60 text-white font-semibold px-5 py-3 rounded-xl transition">
+            <i class="fa-brands fa-discord text-indigo-400"></i>
             Entrar no Discord
           </a>
         </div>
+        <p id="server-status-detail" class="text-xs text-slate-500 mt-4"></p>
+      </div>
+    </section>
 
-        <!-- Botões de Copiar IP e Porta -->
-        <div class="w-full max-w-xl grid sm:grid-cols-2 gap-3 pt-2">
-          <button type="button" data-copy="starfull.mcsh.gg" data-label="IP copiado: starfull.mcsh.gg" class="copy-btn w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border sf-accent-border text-left transition-all active:scale-95">
-            <span class="min-w-0">
-              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Copiar IP</span>
-              <code class="text-sm font-bold text-cyan-300 break-all">starfull.mcsh.gg</code>
-            </span>
-            <i class="fa-regular fa-copy text-slate-400 shrink-0"></i>
-          </button>
+    <!-- Eventos -->
+    <section id="eventos" class="py-12 px-4">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3">
+          <i class="fa-regular fa-calendar text-indigo-400"></i>
+          Eventos
+        </h2>
 
-          <button type="button" data-copy="19132" data-label="Porta copiada: 19132" class="copy-btn w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border sf-accent-border text-left transition-all active:scale-95">
-            <span>
-              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Copiar Porta</span>
-              <code class="text-sm font-bold text-indigo-300">19132</code>
-            </span>
-            <i class="fa-regular fa-copy text-slate-400 shrink-0"></i>
-          </button>
+        <div class="grid md:grid-cols-2 gap-4">
+          <!-- Ano Novo -->
+          <div class="glass rounded-2xl p-6 border border-indigo-500/30">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300">Destaque</span>
+              <span class="text-xs text-slate-400">03/01/2027 • 18:00 (Brasília)</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Evento de Ano Novo</h3>
+            <p class="text-sm text-slate-400 mb-5">Prepare-se para a virada especial da comunidade no StarFull.</p>
+
+            <div id="countdown" class="grid grid-cols-4 gap-2 text-center">
+              <div class="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800">
+                <div id="cd-days" class="text-xl md:text-2xl font-bold text-indigo-400">--</div>
+                <div class="text-[11px] text-slate-400">dias</div>
+              </div>
+              <div class="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800">
+                <div id="cd-hours" class="text-xl md:text-2xl font-bold text-indigo-400">--</div>
+                <div class="text-[11px] text-slate-400">horas</div>
+              </div>
+              <div class="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800">
+                <div id="cd-mins" class="text-xl md:text-2xl font-bold text-indigo-400">--</div>
+                <div class="text-[11px] text-slate-400">min</div>
+              </div>
+              <div class="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800">
+                <div id="cd-secs" class="text-xl md:text-2xl font-bold text-indigo-400">--</div>
+                <div class="text-[11px] text-slate-400">seg</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Eventos Diários -->
+          <div class="glass rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">Todo dia</span>
+                <span class="text-xs text-slate-400">17:50 (Brasília)</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Eventos Diários</h3>
+              <p class="text-sm text-slate-400 mb-4">
+                Todos os dias às <strong class="text-white">17:50</strong> rolam eventos e dinâmicas para a galera. Fique de olho nos avisos do Discord para não perder.
+              </p>
+            </div>
+            <a href="https://discord.com/invite/D8A97v83jQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+              <i class="fa-brands fa-discord text-indigo-400"></i>
+              Ver avisos no Discord
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Contador Regressivo (03/01/2027 às 18:00 BRT) & Eventos Diários -->
-    <section id="eventos" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
-      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
-        <!-- Contador Evento de Ano Novo -->
-        <div class="lg:col-span-7 bg-slate-900/75 backdrop-blur-xl border sf-accent-border rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-2xl">
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-bold uppercase tracking-wider">
-                <i class="fa-solid fa-star"></i> Evento Especial
-              </span>
-              <span class="text-xs sm:text-sm font-semibold text-cyan-300">
-                03/01/2027 • 18:00 (Brasília)
-              </span>
+    <!-- Ferramentas -->
+    <section id="ferramentas" class="py-12 px-4">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-2 flex items-center gap-3">
+          <i class="fa-solid fa-screwdriver-wrench text-indigo-400"></i>
+          Ferramentas para Players
+        </h2>
+        <p class="text-slate-400 text-sm mb-6">Tudo rápido e leve, direto no seu navegador.</p>
+
+        <!-- Abas -->
+        <div class="flex flex-wrap gap-2 mb-6">
+          <button onclick="abrirAba('tab-nether', this)" class="tab-btn active px-4 py-2 rounded-xl text-sm font-semibold border border-slate-700 bg-slate-900/70 text-slate-300 transition">
+            Nether ↔ Overworld
+          </button>
+          <button onclick="abrirAba('tab-packs', this)" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold border border-slate-700 bg-slate-900/70 text-slate-300 transition">
+            Packs &amp; Shulkers
+          </button>
+          <button onclick="abrirAba('tab-circulo', this)" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold border border-slate-700 bg-slate-900/70 text-slate-300 transition">
+            Gerador de Círculos
+          </button>
+          <button onclick="abrirAba('tab-checklist', this)" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold border border-slate-700 bg-slate-900/70 text-slate-300 transition">
+            Checklist de Farm
+          </button>
+        </div>
+
+        <!-- Aba 1: Nether <-> Overworld -->
+        <div id="tab-nether" class="tab-panel glass rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-white mb-1">Calculadora Nether ↔ Overworld</h3>
+          <p class="text-xs text-slate-400 mb-5">Digite em qualquer lado para converter X e Z automaticamente (proporção 1:8).</p>
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800">
+              <div class="text-sm font-semibold text-emerald-400 mb-3"><i class="fa-solid fa-earth-americas mr-1"></i> Overworld</div>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="text-xs text-slate-400">X
+                  <input id="ow-x" type="number" oninput="syncFromOverworld()" placeholder="ex: 800" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-indigo-500" />
+                </label>
+                <label class="text-xs text-slate-400">Z
+                  <input id="ow-z" type="number" oninput="syncFromOverworld()" placeholder="ex: -400" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-indigo-500" />
+                </label>
+              </div>
             </div>
 
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">
-              Evento de Ano Novo no StarFull
-            </h2>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Prepare-se para uma tarde cheia de desafios, disputas e diversão com toda a comunidade. Entre no Discord para conferir as instruções e não ficar de fora!
-            </p>
-          </div>
-
-          <div class="grid grid-cols-4 gap-2.5 sm:gap-4 text-center">
-            <div class="bg-slate-950/90 border border-slate-800 rounded-xl py-3 px-1">
-              <span id="cd-days" class="block font-display font-bold text-2xl sm:text-3xl text-white">00</span>
-              <span class="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-slate-400">Dias</span>
-            </div>
-            <div class="bg-slate-950/90 border border-slate-800 rounded-xl py-3 px-1">
-              <span id="cd-hours" class="block font-display font-bold text-2xl sm:text-3xl text-white">00</span>
-              <span class="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-slate-400">Horas</span>
-            </div>
-            <div class="bg-slate-950/90 border border-slate-800 rounded-xl py-3 px-1">
-              <span id="cd-mins" class="block font-display font-bold text-2xl sm:text-3xl text-white">00</span>
-              <span class="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-slate-400">Min</span>
-            </div>
-            <div class="bg-slate-950/90 border border-slate-800 rounded-xl py-3 px-1">
-              <span id="cd-secs" class="block font-display font-bold text-2xl sm:text-3xl sf-accent-text">00</span>
-              <span class="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-slate-400">Seg</span>
+            <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800">
+              <div class="text-sm font-semibold text-rose-400 mb-3"><i class="fa-solid fa-fire mr-1"></i> Nether</div>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="text-xs text-slate-400">X
+                  <input id="nt-x" type="number" oninput="syncFromNether()" placeholder="ex: 100" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-indigo-500" />
+                </label>
+                <label class="text-xs text-slate-400">Z
+                  <input id="nt-z" type="number" oninput="syncFromNether()" placeholder="ex: -50" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-indigo-500" />
+                </label>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Card Lembrete: Eventos Diários -->
-        <div class="lg:col-span-5 bg-slate-900/75 backdrop-blur-xl border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
-          <div class="space-y-4">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold uppercase tracking-wider">
-              <i class="fa-regular fa-clock"></i> Todo Dia às 17:50
-            </span>
-
-            <h3 class="font-display font-bold text-2xl text-white">Eventos Diários</h3>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Todos os dias às <strong class="text-white">17:50</strong> acontecem eventos no servidor baseados nas ideias enviadas pela própria comunidade no Discord.
-            </p>
+        <!-- Aba 2: Conversor de Packs / Shulkers -->
+        <div id="tab-packs" class="tab-panel hidden glass rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-white mb-1">Conversor de Packs &amp; Shulkers</h3>
+          <p class="text-xs text-slate-400 mb-5">Digite a quantidade total de blocos ou itens para saber quanto espaço vai precisar.</p>
+          <div class="flex flex-wrap items-end gap-4 mb-6">
+            <label class="text-xs text-slate-400 flex-1 min-w-[180px]">Quantidade de itens
+              <input id="pack-total" type="number" min="0" value="1728" oninput="calcularPacks()" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-indigo-500" />
+            </label>
+            <label class="text-xs text-slate-400">Tamanho do pack
+              <select id="pack-size" onchange="calcularPacks()" class="mt-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-indigo-500">
+                <option value="64" selected>64 (blocos/itens)</option>
+                <option value="16">16 (pérola/placa/balde)</option>
+              </select>
+            </label>
           </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
+            <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800">
+              <div id="res-packs" class="text-xl font-bold text-indigo-400">27</div>
+              <div class="text-xs text-slate-400 mt-1">Packs</div>
+            </div>
+            <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800">
+              <div id="res-resto" class="text-xl font-bold text-slate-200">0</div>
+              <div class="text-xs text-slate-400 mt-1">Soltos</div>
+            </div>
+            <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800">
+              <div id="res-shulkers" class="text-xl font-bold text-emerald-400">1.00</div>
+              <div class="text-xs text-slate-400 mt-1">Shulkers / Baú</div>
+            </div>
+            <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800">
+              <div id="res-duplos" class="text-xl font-bold text-amber-400">0.50</div>
+              <div class="text-xs text-slate-400 mt-1">Baús Duplos</div>
+            </div>
+          </div>
+        </div>
 
-          <a href="https://discord.com/invite/D8A97v83jQ" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition-all active:scale-95">
-            <i class="fa-brands fa-discord text-indigo-400"></i>
-            Ver avisos no Discord
-          </a>
+        <!-- Aba 3: Gerador de Círculos -->
+        <div id="tab-circulo" class="tab-panel hidden glass rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-white mb-1">Gerador de Círculos (Pixel Art)</h3>
+          <p class="text-xs text-slate-400 mb-4">Ideal para torres, cúpulas, arenas e farms redondas.</p>
+          <div class="flex flex-wrap items-center gap-4 mb-5">
+            <label class="text-sm text-slate-300 flex items-center gap-3">
+              Diâmetro: <strong id="circle-diam-label" class="text-indigo-400 font-mono">11</strong>
+              <input id="circle-diam" type="range" min="3" max="25" value="11" oninput="desenharCirculo()" class="accent-indigo-500 w-40" />
+            </label>
+            <span id="circle-count" class="text-xs text-slate-400"></span>
+          </div>
+          <div class="overflow-auto bg-slate-950/80 border border-slate-800 rounded-xl p-4 flex justify-center">
+            <div id="circle-grid" class="grid gap-[2px]"></div>
+          </div>
+        </div>
+
+        <!-- Aba 4: Checklist de Farm / Projeto -->
+        <div id="tab-checklist" class="tab-panel hidden glass rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-white mb-1">Checklist de Farm / Projeto</h3>
+          <p class="text-xs text-slate-400 mb-4">Tudo o que você adicionar fica salvo automaticamente no seu navegador.</p>
+          <form onsubmit="adicionarItem(event)" class="flex gap-2 mb-4">
+            <input id="check-input" type="text" placeholder="Ex: 5 packs de vidro, 12 funis..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500" />
+            <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-4 py-2 rounded-xl transition">Adicionar</button>
+          </form>
+          <ul id="check-list" class="space-y-2"></ul>
+          <p id="check-empty" class="text-xs text-slate-500 italic">Nenhum item na lista ainda.</p>
         </div>
       </div>
     </section>
 
-    <!-- 4. Calculadora de Coordenadas Nether <-> Overworld (Dois Painéis Sincronizados) -->
-    <section id="calculadora" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest sf-accent-text">Ferramenta Útil</span>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1">Calculadora Nether ↔ Overworld</h2>
-          <p class="text-slate-300 text-sm sm:text-base mt-2">
-            Digite em qualquer um dos painéis abaixo para sincronizar as coordenadas em tempo real (<strong class="text-white">1 bloco no Nether = 8 no Overworld</strong>).
-          </p>
-        </div>
-
-        <button id="calc-clear-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-sm font-semibold transition-all active:scale-95 shrink-0">
-          <i class="fa-solid fa-eraser"></i>
-          Limpar
-        </button>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <!-- Painel Overworld -->
-        <div class="bg-slate-900/75 backdrop-blur-xl border border-emerald-500/30 rounded-2xl p-6 space-y-5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-display font-bold text-xl text-emerald-300 flex items-center gap-2">
-              <i class="fa-solid fa-earth-americas"></i>
-              Overworld
-            </h3>
-            <button type="button" id="copy-ow-btn" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition-all active:scale-95">
-              <i class="fa-regular fa-copy mr-1"></i> Copiar
-            </button>
-          </div>
-
-          <div class="grid grid-cols-2 gap-4">
-            <div>
-              <label for="ow-x" class="block text-xs font-semibold text-slate-400 mb-1.5">Eixo X</label>
-              <input id="ow-x" type="number" step="any" placeholder="Ex: 800" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 text-white placeholder-slate-500 outline-none transition" />
-            </div>
-            <div>
-              <label for="ow-z" class="block text-xs font-semibold text-slate-400 mb-1.5">Eixo Z</label>
-              <input id="ow-z" type="number" step="any" placeholder="Ex: -320" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 text-white placeholder-slate-500 outline-none transition" />
-            </div>
-          </div>
-
-          <p class="text-xs text-slate-400">
-            Dividimos <strong class="text-slate-200">X</strong> e <strong class="text-slate-200">Z</strong> por 8 para encontrar o portal exato no Nether.
-          </p>
-        </div>
-
-        <!-- Painel Nether -->
-        <div class="bg-slate-900/75 backdrop-blur-xl border border-indigo-500/30 rounded-2xl p-6 space-y-5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-display font-bold text-xl text-indigo-300 flex items-center gap-2">
-              <i class="fa-solid fa-fire"></i>
-              Nether
-            </h3>
-            <button type="button" id="copy-nether-btn" class="px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-semibold transition-all active:scale-95">
-              <i class="fa-regular fa-copy mr-1"></i> Copiar
-            </button>
-          </div>
-
-          <div class="grid grid-cols-2 gap-4">
-            <div>
-              <label for="nether-x" class="block text-xs font-semibold text-slate-400 mb-1.5">Eixo X</label>
-              <input id="nether-x" type="number" step="any" placeholder="Ex: 100" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20 text-white placeholder-slate-500 outline-none transition" />
-            </div>
-            <div>
-              <label for="nether-z" class="block text-xs font-semibold text-slate-400 mb-1.5">Eixo Z</label>
-              <input id="nether-z" type="number" step="any" placeholder="Ex: -40" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20 text-white placeholder-slate-500 outline-none transition" />
-            </div>
-          </div>
-
-          <p class="text-xs text-slate-400">
-            Multiplicamos <strong class="text-slate-200">X</strong> e <strong class="text-slate-200">Z</strong> por 8 para encontrar o portal exato no Overworld.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. FAQ (Accordion com 4 perguntas frequentes) -->
-    <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-16">
-      <div class="text-center mb-10">
-        <span class="text-xs font-bold uppercase tracking-widest sf-accent-text">Dúvidas Comuns</span>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1">Perguntas Frequentes</h2>
-      </div>
-
-      <div class="space-y-3">
-        <!-- Pergunta 1 -->
-        <div class="accordion-item bg-slate-900/75 border border-slate-800 rounded-2xl overflow-hidden">
-          <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-800/40 transition-colors">
-            <span class="font-display font-semibold text-base text-white">Como entrar pelo celular, PC ou console?</span>
-            <i class="fa-solid fa-chevron-down accordion-icon text-indigo-400 transition-transform duration-200 shrink-0"></i>
-          </button>
-          <div class="accordion-content hidden px-6 pb-5 pt-3 border-t border-slate-800/80 text-sm text-slate-300 leading-relaxed">
-            No <strong class="text-white">celular ou PC (Bedrock)</strong>, basta clicar em <em>Jogar Agora</em> no topo desta página ou ir em <strong>Jogar → Servidores → Adicionar Servidor</strong> usando o IP <code class="text-cyan-300">starfull.mcsh.gg</code> e a porta <code class="text-indigo-300">19132</code>. Em <strong class="text-white">consoles</strong> (Xbox, PlayStation ou Switch), use um aplicativo de DNS/BedrockTogether para adicionar servidores externos.
-          </div>
-        </div>
-
-        <!-- Pergunta 2 -->
-        <div class="accordion-item bg-slate-900/75 border border-slate-800 rounded-2xl overflow-hidden">
-          <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-800/40 transition-colors">
-            <span class="font-display font-semibold text-base text-white">Quais são os horários dos eventos?</span>
-            <i class="fa-solid fa-chevron-down accordion-icon text-indigo-400 transition-transform duration-200 shrink-0"></i>
-          </button>
-          <div class="accordion-content hidden px-6 pb-5 pt-3 border-t border-slate-800/80 text-sm text-slate-300 leading-relaxed">
-            Realizamos <strong class="text-white">eventos diários às 17:50</strong> com ideias dos próprios membros. Além disso, temos o grande <strong class="text-cyan-300">Evento de Ano Novo no dia 3 de janeiro de 2027 às 18:00</strong> (horário de Brasília).
-          </div>
-        </div>
-
-        <!-- Pergunta 3 -->
-        <div class="accordion-item bg-slate-900/75 border border-slate-800 rounded-2xl overflow-hidden">
-          <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-800/40 transition-colors">
-            <span class="font-display font-semibold text-base text-white">Quais são as regras básicas do servidor?</span>
-            <i class="fa-solid fa-chevron-down accordion-icon text-indigo-400 transition-transform duration-200 shrink-0"></i>
-          </button>
-          <div class="accordion-content hidden px-6 pb-5 pt-3 border-t border-slate-800/80 text-sm text-slate-300 leading-relaxed">
-            Respeito acima de tudo! É proibido o uso de hacks, x-ray, duplicação de itens, spam ou ofensas no chat. A lista completa e atualizada de regras está disponível no nosso Discord oficial.
-          </div>
-        </div>
-
-        <!-- Pergunta 4 -->
-        <div class="accordion-item bg-slate-900/75 border border-slate-800 rounded-2xl overflow-hidden">
-          <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-800/40 transition-colors">
-            <span class="font-display font-semibold text-base text-white">Como posso sugerir ideias para o servidor no Discord?</span>
-            <i class="fa-solid fa-chevron-down accordion-icon text-indigo-400 transition-transform duration-200 shrink-0"></i>
-          </button>
-          <div class="accordion-content hidden px-6 pb-5 pt-3 border-t border-slate-800/80 text-sm text-slate-300 leading-relaxed">
-            Entre no nosso Discord e acesse o canal de sugestões/eventos. As melhores ideias de minigames, desafios e melhorias enviadas pelos membros são selecionadas para os eventos diários às 17:50!
-          </div>
+    <!-- FAQ -->
+    <section id="faq" class="py-12 px-4">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3">
+          <i class="fa-regular fa-circle-question text-indigo-400"></i>
+          Dúvidas Frequentes
+        </h2>
+        <div class="space-y-3">
+          <details class="glass rounded-xl p-4 group">
+            <summary class="font-semibold text-white cursor-pointer flex justify-between items-center list-none">
+              Como entro pelo celular (Bedrock)?
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
+            </summary>
+            <p class="text-sm text-slate-400 mt-3">Clique no botão "Abrir no Bedrock" no topo do site ou adicione manualmente com o IP <code class="text-indigo-300">starfull.mcsh.gg</code> e a porta <code class="text-indigo-300">19132</code>.</p>
+          </details>
+          <details class="glass rounded-xl p-4 group">
+            <summary class="font-semibold text-white cursor-pointer flex justify-between items-center list-none">
+              Dá para jogar no PC (Java) e no celular juntos?
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
+            </summary>
+            <p class="text-sm text-slate-400 mt-3">Sim! O StarFull tem suporte Java + Bedrock usando o mesmo endereço <code class="text-indigo-300">starfull.mcsh.gg</code>.</p>
+          </details>
+          <details class="glass rounded-xl p-4 group">
+            <summary class="font-semibold text-white cursor-pointer flex justify-between items-center list-none">
+              Onde vejo os avisos e regras do servidor?
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
+            </summary>
+            <p class="text-sm text-slate-400 mt-3">Todas as regras, atualizações e avisos dos eventos saem primeiro no nosso servidor oficial do Discord.</p>
+          </details>
+          <details class="glass rounded-xl p-4 group">
+            <summary class="font-semibold text-white cursor-pointer flex justify-between items-center list-none">
+              Meu checklist de farm some se eu fechar a aba?
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
+            </summary>
+            <p class="text-sm text-slate-400 mt-3">Não. Ele fica salvo no armazenamento local do seu próprio navegador (desde que você não limpe os dados do site).</p>
+          </details>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 6. Rodapé -->
-  <footer class="border-t border-slate-800/80 bg-slate-950/90 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
-      <div class="flex items-center gap-3">
-        <img
-          src="https://cdn.discordapp.com/icons/1556361913003155578/651e54690e20f6c47b488b864aeeec0c.png?size=2048"
-          onerror="this.onerror=null;this.src='https://placehold.co/64x64/1e1b4b/818cf8?text=SF';"
-          alt="Logo StarFull no rodapé"
-          class="w-10 h-10 rounded-xl object-cover border border-indigo-400/40"
-        />
-        <div>
-          <p class="font-display font-bold text-white text-lg">Star<span class="sf-accent-text">Full</span></p>
-          <p class="text-xs text-slate-400">
-            Não afiliado à <strong class="text-slate-300">Mojang</strong> ou <strong class="text-slate-300">Microsoft</strong>.
-          </p>
-        </div>
+  <footer class="border-t border-slate-800/80 py-8 px-4 mt-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <div class="flex items-center gap-2">
+        <img src="https://cdn.discordapp.com/icons/1556361913003155578/651e54690e20f6c47b488b864aeeec0c.png?size=2048" alt="StarFull" class="w-6 h-6 rounded-md" />
+        <span>StarFull • Comunidade Minecraft Java + Bedrock</span>
       </div>
-
-      <div class="flex items-center gap-5 text-sm font-medium text-slate-400">
-        <a href="#inicio" class="hover:text-white transition-colors">Topo</a>
-        <a href="https://discord.com/invite/D8A97v83jQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-indigo-300 transition-colors">
-          <i class="fa-brands fa-discord"></i>
-          Discord Oficial
-        </a>
-      </div>
+      <a href="https://discord.com/invite/D8A97v83jQ" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">
+        <i class="fa-brands fa-discord mr-1"></i> Entrar no Discord
+      </a>
     </div>
   </footer>
 
-  <!-- Scripts -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // --- 1. Seletor sutil de tema harmônico (:root) ---
-      const themes = {
-        indigo: { accent: '#6366f1', accent2: '#22d3ee', glow: 'rgba(99, 102, 241, 0.35)' },
-        cyan:   { accent: '#06b6d4', accent2: '#67e8f9', glow: 'rgba(6, 182, 212, 0.35)' },
-        violet: { accent: '#8b5cf6', accent2: '#c084fc', glow: 'rgba(139, 92, 246, 0.35)' },
-        amber:  { accent: '#f59e0b', accent2: '#fcd34d', glow: 'rgba(245, 158, 11, 0.35)' }
+    // Copiar texto com fallback seguro
+    function copiarTexto(texto, feedbackId) {
+      const feedback = document.getElementById(feedbackId);
+      const ok = () => {
+        feedback.textContent = "Copiado!";
+        setTimeout(() => (feedback.textContent = ""), 2000);
       };
-
-      const themeButtons = document.querySelectorAll('.sf-theme-dot');
-      themeButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const key = btn.getAttribute('data-theme');
-          const t = themes[key];
-          if (!t) return;
-
-          document.documentElement.style.setProperty('--sf-accent', t.accent);
-          document.documentElement.style.setProperty('--sf-accent-2', t.accent2);
-          document.documentElement.style.setProperty('--sf-glow', t.glow);
-
-          themeButtons.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-        });
-      });
-
-      // --- 2. Toast & Cópia Segura (com fallback execCommand) ---
-      const toastEl = document.getElementById('toast');
-      const toastMsgEl = document.getElementById('toast-message');
-      let toastTimer = null;
-
-      function showToast(message) {
-        if (!toastEl || !toastMsgEl) return;
-        toastMsgEl.textContent = message;
-        toastEl.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
-        toastEl.classList.add('translate-y-0', 'opacity-100');
-
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toastEl.classList.remove('translate-y-0', 'opacity-100');
-          toastEl.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
-        }, 2500);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(ok).catch(() => fallbackCopy(texto, ok));
+      } else {
+        fallbackCopy(texto, ok);
       }
+    }
+    function fallbackCopy(texto, cb) {
+      const el = document.createElement("textarea");
+      el.value = texto;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand("copy");
+      document.body.removeChild(el);
+      cb();
+    }
 
-      function fallbackCopy(text, label) {
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'fixed';
-        textarea.style.left = '-9999px';
-        document.body.appendChild(textarea);
-        textarea.select();
-        try {
-          document.execCommand('copy');
-          showToast(label);
-        } catch (err) {
-          showToast('Não foi possível copiar automaticamente.');
-        }
-        document.body.removeChild(textarea);
-      }
-
-      function copyText(text, label = 'Copiado!') {
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+    // Status do Servidor (API Java mcsrvstat.us)
+    async function verificarStatus() {
+      const badge = document.getElementById("server-status-badge");
+      const detail = document.getElementById("server-status-detail");
+      try {
+        const res = await fetch("https://api.mcsrvstat.us/3/starfull.mcsh.gg");
+        if (!res.ok) throw new Error("Falha");
+        const data = await res.json();
+        if (data.online) {
+          const online = data.players ? data.players.online : 0;
+          const max = data.players ? data.players.max : "?";
+          badge.className = "text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 inline-flex items-center gap-2";
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Online • ${online}/${max} players`;
+          if (data.version) detail.textContent = `Versão detectada: ${data.version}`;
         } else {
-          fallbackCopy(text, label);
+          badge.className = "text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 inline-flex items-center gap-2";
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Status indisponível agora`;
+          detail.textContent = "Não foi possível confirmar pela API — tente entrar direto pelo IP.";
+        }
+      } catch (e) {
+        badge.className = "text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 inline-flex items-center gap-2";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Status indisponível`;
+        detail.textContent = "Não foi possível verificar agora — tente entrar direto pelo IP.";
+      }
+    }
+    verificarStatus();
+
+    // Contador regressivo para 03/01/2027 às 18:00 (Horário de Brasília -03:00)
+    const alvoEvento = new Date("2027-01-03T18:00:00-03:00").getTime();
+    function atualizarCountdown() {
+      const agora = Date.now();
+      const diff = alvoEvento - agora;
+      if (diff <= 0) {
+        document.getElementById("cd-days").textContent = "00";
+        document.getElementById("cd-hours").textContent = "00";
+        document.getElementById("cd-mins").textContent = "00";
+        document.getElementById("cd-secs").textContent = "00";
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
+    }
+    atualizarCountdown();
+    setInterval(atualizarCountdown, 1000);
+
+    // Abas
+    function abrirAba(id, btn) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    // Calculadora Nether <-> Overworld
+    function syncFromOverworld() {
+      const x = document.getElementById("ow-x").value;
+      const z = document.getElementById("ow-z").value;
+      document.getElementById("nt-x").value = x === "" ? "" : Math.round(Number(x) / 8);
+      document.getElementById("nt-z").value = z === "" ? "" : Math.round(Number(z) / 8);
+    }
+    function syncFromNether() {
+      const x = document.getElementById("nt-x").value;
+      const z = document.getElementById("nt-z").value;
+      document.getElementById("ow-x").value = x === "" ? "" : Math.round(Number(x) * 8);
+      document.getElementById("ow-z").value = z === "" ? "" : Math.round(Number(z) * 8);
+    }
+
+    // Conversor de Packs / Shulkers
+    function calcularPacks() {
+      const total = Math.max(0, parseInt(document.getElementById("pack-total").value) || 0);
+      const size = parseInt(document.getElementById("pack-size").value) || 64;
+      const packs = Math.floor(total / size);
+      const resto = total % size;
+      const shulkers = total / (size * 27);
+      const duplos = total / (size * 54);
+      document.getElementById("res-packs").textContent = packs;
+      document.getElementById("res-resto").textContent = resto;
+      document.getElementById("res-shulkers").textContent = shulkers.toFixed(2);
+      document.getElementById("res-duplos").textContent = duplos.toFixed(2);
+    }
+    calcularPacks();
+
+    // Gerador de Círculos
+    function desenharCirculo() {
+      const d = parseInt(document.getElementById("circle-diam").value);
+      document.getElementById("circle-diam-label").textContent = d;
+      const grid = document.getElementById("circle-grid");
+      grid.innerHTML = "";
+      grid.style.gridTemplateColumns = `repeat(${d}, 14px)`;
+      const r = (d - 1) / 2;
+      let blocos = 0;
+      for (let y = 0; y < d; y++) {
+        for (let x = 0; x < d; x++) {
+          const dist = Math.hypot(x - r, y - r);
+          const isEdge = dist <= r + 0.35 && dist >= r - 0.65;
+          const cell = document.createElement("div");
+          cell.className = "w-[14px] h-[14px] rounded-[2px] " + (isEdge ? "bg-indigo-500" : "bg-slate-900");
+          if (isEdge) blocos++;
+          grid.appendChild(cell);
         }
       }
+      document.getElementById("circle-count").textContent = `Aprox. ${blocos} blocos no contorno`;
+    }
+    desenharCirculo();
 
-      document.querySelectorAll('.copy-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const text = btn.getAttribute('data-copy');
-          const label = btn.getAttribute('data-label') || 'Copiado!';
-          if (text) copyText(text, label);
-        });
+    // Checklist com localStorage
+    const STORAGE_KEY = "starfull_checklist";
+    let itens = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+    function renderChecklist() {
+      const ul = document.getElementById("check-list");
+      const empty = document.getElementById("check-empty");
+      ul.innerHTML = "";
+      empty.classList.toggle("hidden", itens.length > 0);
+      itens.forEach((item, i) => {
+        const li = document.createElement("li");
+        li.className = "flex items-center justify-between gap-3 bg-slate-900/70 border border-slate-800 rounded-xl px-3 py-2";
+        li.innerHTML = `
+          <label class="flex items-center gap-3 cursor-pointer flex-1 text-sm ${item.done ? "line-through text-slate-500" : "text-slate-200"}">
+            <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleItem(${i})" class="accent-indigo-500 w-4 h-4" />
+            <span>${item.text.replace(/</g, "&lt;")}</span>
+          </label>
+          <button onclick="removerItem(${i})" class="text-slate-500 hover:text-rose-400 text-xs px-2" title="Remover">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        `;
+        ul.appendChild(li);
       });
-
-      // --- 3. Menu Mobile ---
-      const menuToggle = document.getElementById('menu-toggle');
-      const mobileMenu = document.getElementById('mobile-menu');
-      if (menuToggle && mobileMenu) {
-        menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-        mobileMenu.querySelectorAll('a').forEach((link) => {
-          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
-      }
-
-      // --- 4. Contador Regressivo para 03/01/2027 às 18:00 (Horário de Brasília, UTC-3) ---
-      const targetDate = new Date('2027-01-03T18:00:00-03:00');
-      const cdDays = document.getElementById('cd-days');
-      const cdHours = document.getElementById('cd-hours');
-      const cdMins = document.getElementById('cd-mins');
-      const cdSecs = document.getElementById('cd-secs');
-
-      function pad(n) {
-        return String(Math.max(0, n)).padStart(2, '0');
-      }
-
-      function updateCountdown() {
-        const now = new Date();
-        const diff = Math.max(0, targetDate.getTime() - now.getTime());
-
-        cdDays.textContent = pad(Math.floor(diff / (1000 * 60 * 60 * 24)));
-        cdHours.textContent = pad(Math.floor((diff / (1000 * 60 * 60)) % 24));
-        cdMins.textContent = pad(Math.floor((diff / (1000 * 60)) % 60));
-        cdSecs.textContent = pad(Math.floor((diff / 1000) % 60));
-      }
-
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-
-      // --- 5. Calculadora Nether <-> Overworld (Dois Painéis Sincronizados) ---
-      const owX = document.getElementById('ow-x');
-      const owZ = document.getElementById('ow-z');
-      const netherX = document.getElementById('nether-x');
-      const netherZ = document.getElementById('nether-z');
-      const clearBtn = document.getElementById('calc-clear-btn');
-      const copyOwBtn = document.getElementById('copy-ow-btn');
-      const copyNetherBtn = document.getElementById('copy-nether-btn');
-
-      let isSyncing = false;
-
-      function syncFromOverworld() {
-        if (isSyncing) return;
-        isSyncing = true;
-
-        const x = parseFloat(owX.value);
-        const z = parseFloat(owZ.value);
-
-        netherX.value = owX.value !== '' && Number.isFinite(x) ? String(Math.floor(x / 8)) : '';
-        netherZ.value = owZ.value !== '' && Number.isFinite(z) ? String(Math.floor(z / 8)) : '';
-
-        isSyncing = false;
-      }
-
-      function syncFromNether() {
-        if (isSyncing) return;
-        isSyncing = true;
-
-        const x = parseFloat(netherX.value);
-        const z = parseFloat(netherZ.value);
-
-        owX.value = netherX.value !== '' && Number.isFinite(x) ? String(Math.floor(x * 8)) : '';
-        owZ.value = netherZ.value !== '' && Number.isFinite(z) ? String(Math.floor(z * 8)) : '';
-
-        isSyncing = false;
-      }
-
-      owX.addEventListener('input', syncFromOverworld);
-      owZ.addEventListener('input', syncFromOverworld);
-      netherX.addEventListener('input', syncFromNether);
-      netherZ.addEventListener('input', syncFromNether);
-
-      clearBtn.addEventListener('click', () => {
-        owX.value = '';
-        owZ.value = '';
-        netherX.value = '';
-        netherZ.value = '';
-        showToast('Campos limpos!');
-      });
-
-      copyOwBtn.addEventListener('click', () => {
-        const text = `Overworld: X ${owX.value || 0}, Z ${owZ.value || 0}`;
-        copyText(text, 'Coordenadas do Overworld copiadas!');
-      });
-
-      copyNetherBtn.addEventListener('click', () => {
-        const text = `Nether: X ${netherX.value || 0}, Z ${netherZ.value || 0}`;
-        copyText(text, 'Coordenadas do Nether copiadas!');
-      });
-
-      // --- 6. Accordion FAQ ---
-      document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
-        trigger.addEventListener('click', () => {
-          const item = trigger.closest('.accordion-item');
-          const content = item.querySelector('.accordion-content');
-          const icon = item.querySelector('.accordion-icon');
-          const isOpen = !content.classList.contains('hidden');
-
-          document.querySelectorAll('.accordion-content').forEach((el) => el.classList.add('hidden'));
-          document.querySelectorAll('.accordion-icon').forEach((el) => el.classList.remove('rotate-180'));
-
-          if (!isOpen) {
-            content.classList.remove('hidden');
-            icon.classList.add('rotate-180');
-          }
-        });
-      });
-    });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(itens));
+    }
+    function adicionarItem(e) {
+      e.preventDefault();
+      const input = document.getElementById("check-input");
+      const text = input.value.trim();
+      if (!text) return;
+      itens.push({ text, done: false });
+      input.value = "";
+      renderChecklist();
+    }
+    function toggleItem(i) {
+      itens[i].done = !itens[i].done;
+      renderChecklist();
+    }
+    function removerItem(i) {
+      itens.splice(i, 1);
+      renderChecklist();
+    }
+    renderChecklist();
   </script>
 </body>
 </html>
