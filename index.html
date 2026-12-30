@@ -1,54 +1,103 @@
 <!DOCTYPE html>
-<html lang="pt-PT" class="scroll-smooth">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StarFull — Servidor Minecraft Java + Bedrock</title>
-  <meta name="description" content="Site oficial do servidor StarFull (Minecraft Java + Bedrock). IP starfull.mcsh.gg, porta Bedrock 19132, status em tempo real, eventos e ferramentas para players." />
+  <meta name="description" content="Site oficial do servidor StarFull (Minecraft Java + Bedrock). IP starfull.mcsh.gg, porta Bedrock 19132, status em tempo real, eventos e ferramentas completas para players." />
   <link rel="icon" type="image/png" href="https://cdn.discordapp.com/icons/1556361913003155578/651e54690e20f6c47b488b864aeeec0c.png?size=2048" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     :root {
-      --bg: #020617;
-      --accent: #6366f1;
-      --accent-soft: rgba(99, 102, 241, 0.15);
+      --bg: #050507;
+      --surface: rgba(18, 18, 22, 0.78);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-hover: rgba(255, 255, 255, 0.28);
     }
     body {
       background-color: var(--bg);
-      color: #f1f5f9;
+      color: #f4f4f5;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Céu estrelado sutil */
+    .starfield {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.06), transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.08), transparent 40%),
+        radial-gradient(1.5px 1.5px at 10% 15%, rgba(255,255,255,0.75), transparent),
+        radial-gradient(1px 1px at 22% 42%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 35% 12%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 48% 28%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(2px 2px at 62% 8%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(1px 1px at 74% 35%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 88% 18%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 15% 75%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(1.5px 1.5px at 30% 88%, rgba(255,255,255,0.55), transparent),
+        radial-gradient(1px 1px at 55% 68%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1.5px 1.5px at 79% 72%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 92% 84%, rgba(255,255,255,0.5), transparent);
+    }
+    .mc-pixel {
+      image-rendering: pixelated;
     }
     .glass {
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(148, 163, 184, 0.12);
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
     }
-    .glow {
-      box-shadow: 0 0 40px rgba(99, 102, 241, 0.25);
+    .glass-hover:hover {
+      border-color: var(--border-hover);
+    }
+    .icon-glow {
+      box-shadow: 0 0 45px rgba(255, 255, 255, 0.14), 0 0 80px rgba(99, 102, 241, 0.12);
     }
     .tab-btn.active {
-      background-color: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
+      background: #f4f4f5;
+      color: #09090b;
+      border-color: #f4f4f5;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spinning {
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col selection:bg-white/20 selection:text-white">
+  <div class="starfield" aria-hidden="true"></div>
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-50 glass border-b border-slate-800/80">
+  <header class="sticky top-0 z-50 glass border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
       <a href="#" class="flex items-center gap-3 group">
-        <img src="https://cdn.discordapp.com/icons/1556361913003155578/651e54690e20f6c47b488b864aeeec0c.png?size=2048" alt="Ícone StarFull" class="w-9 h-9 rounded-xl border border-indigo-500/40 group-hover:scale-105 transition" />
-        <span class="font-bold text-lg tracking-tight text-white">StarFull</span>
+        <img src="https://cdn.discordapp.com/icons/1556361913003155578/651e54690e20f6c47b488b864aeeec0c.png?size=2048" alt="Ícone StarFull" class="w-9 h-9 rounded-xl border border-white/20 group-hover:scale-105 transition" />
+        <span class="font-bold text-lg tracking-tight text-white flex items-center gap-1.5">
+          StarFull
+          <img src="https://minecraft.wiki/images/Invicon_Yellow_Firework_Star.png?f8a02" alt="Estrela" class="w-4 h-4 mc-pixel opacity-90" />
+        </span>
       </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+      <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-400">
         <a href="#eventos" class="hover:text-white transition">Eventos</a>
         <a href="#ferramentas" class="hover:text-white transition">Ferramentas</a>
         <a href="#faq" class="hover:text-white transition">Dúvidas</a>
       </nav>
-      <a href="https://discord.com/invite/D8A97v83jQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-4 py-2 rounded-xl transition">
+      <a href="https://discord.com/invite/D8A97v83jQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white hover:bg-zinc-200 text-zinc-950 text-sm font-semibold px-4 py-2 rounded-xl transition">
         <i class="fa-brands fa-discord"></i>
         <span>Discord</span>
       </a>
@@ -58,44 +107,53 @@
   <main class="flex-1">
     <!-- Hero -->
     <section class="relative overflow-hidden py-16 md:py-24 px-4">
-      <div class="max-w-4xl mx-auto text-center">
+      <div class="max-w-4xl mx-auto text-center relative">
+        <!-- Nether Star decorativa -->
+        <img src="https://minecraft.wiki/images/Nether_Star.gif?fb01f" alt="Nether Star" class="hidden sm:block w-12 h-12 mc-pixel float-slow opacity-85 absolute left-2 top-6 pointer-events-none drop-shadow-[0_0_16px_rgba(255,255,255,0.45)]" />
+        <img src="https://minecraft.wiki/images/Nether_Star.gif?fb01f" alt="Nether Star" class="hidden sm:block w-10 h-10 mc-pixel float-slow opacity-70 absolute right-4 top-14 pointer-events-none drop-shadow-[0_0_14px_rgba(255,255,255,0.35)]" style="animation-delay: 1.5s;" />
+
         <div class="inline-block mb-6 relative">
-          <div class="absolute inset-0 bg-indigo-500/30 blur-2xl rounded-full"></div>
-          <img src="https://cdn.discordapp.com/icons/1556361913003155578/651e54690e20f6c47b488b864aeeec0c.png?size=2048" alt="StarFull" class="relative w-24 h-24 md:w-28 md:h-28 rounded-2xl border border-indigo-400/40 glow mx-auto" />
+          <div class="absolute inset-0 bg-white/15 blur-2xl rounded-full"></div>
+          <img src="https://cdn.discordapp.com/icons/1556361913003155578/651e54690e20f6c47b488b864aeeec0c.png?size=2048" alt="StarFull" class="relative w-24 h-24 md:w-28 md:h-28 rounded-2xl border border-white/25 icon-glow mx-auto" />
         </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
-          <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-5">
+          <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/5 text-zinc-300 border border-white/15 inline-flex items-center gap-1.5">
+            <img src="https://minecraft.wiki/images/Invicon_Yellow_Firework_Star.png?f8a02" alt="" class="w-3.5 h-3.5 mc-pixel" />
             Java + Bedrock • Crossplay
           </span>
-          <span id="server-status-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 inline-flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-slate-400 animate-pulse"></span>
-            A verificar estado...
+          <span id="server-status-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-zinc-900 text-zinc-300 border border-white/10 inline-flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-zinc-400 animate-pulse"></span>
+            Verificando status...
           </span>
+          <button onclick="verificarStatus(true)" title="Atualizar status agora" class="text-xs px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white border border-white/10 transition inline-flex items-center gap-1.5">
+            <i id="refresh-icon" class="fa-solid fa-rotate-right text-[11px]"></i>
+            <span class="hidden sm:inline">Atualizar</span>
+          </button>
         </div>
 
         <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-4">
-          Bem-vindo ao <span class="text-indigo-400">StarFull</span>
+          Bem-vindo ao <span class="bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent">StarFull</span>
         </h1>
-        <p class="text-slate-400 text-base md:text-lg max-w-2xl mx-auto mb-8">
-          Liga-te à comunidade no Java ou Bedrock, acompanha os eventos e usa as nossas ferramentas rápidas de survival direto no navegador.
+        <p class="text-zinc-400 text-base md:text-lg max-w-2xl mx-auto mb-8">
+          Conecte-se com a comunidade no Java ou Bedrock, acompanhe os eventos e use nossa central completa de ferramentas de survival direto no navegador.
         </p>
 
         <!-- IP / Porta Cards -->
         <div class="grid sm:grid-cols-2 gap-3 max-w-xl mx-auto mb-6">
-          <button onclick="copiarTexto('starfull.mcsh.gg', 'ip-feedback')" class="glass hover:border-indigo-500/60 rounded-2xl p-4 text-left transition group">
-            <div class="text-xs text-slate-400 mb-1 flex items-center justify-between">
+          <button onclick="copiarTexto('starfull.mcsh.gg', 'ip-feedback')" class="glass glass-hover rounded-2xl p-4 text-left transition group">
+            <div class="text-xs text-zinc-400 mb-1 flex items-center justify-between">
               <span>IP (Java e Bedrock)</span>
-              <i class="fa-regular fa-copy text-slate-500 group-hover:text-indigo-400"></i>
+              <i class="fa-regular fa-copy text-zinc-500 group-hover:text-white transition"></i>
             </div>
             <div class="font-mono font-bold text-white text-lg">starfull.mcsh.gg</div>
             <div id="ip-feedback" class="text-xs text-emerald-400 h-4 mt-1"></div>
           </button>
 
-          <button onclick="copiarTexto('19132', 'port-feedback')" class="glass hover:border-indigo-500/60 rounded-2xl p-4 text-left transition group">
-            <div class="text-xs text-slate-400 mb-1 flex items-center justify-between">
+          <button onclick="copiarTexto('19132', 'port-feedback')" class="glass glass-hover rounded-2xl p-4 text-left transition group">
+            <div class="text-xs text-zinc-400 mb-1 flex items-center justify-between">
               <span>Porta (Bedrock)</span>
-              <i class="fa-regular fa-copy text-slate-500 group-hover:text-indigo-400"></i>
+              <i class="fa-regular fa-copy text-zinc-500 group-hover:text-white transition"></i>
             </div>
             <div class="font-mono font-bold text-white text-lg">19132</div>
             <div id="port-feedback" class="text-xs text-emerald-400 h-4 mt-1"></div>
@@ -107,12 +165,12 @@
             <i class="fa-solid fa-gamepad"></i>
             Abrir no Bedrock
           </a>
-          <a href="https://discord.com/invite/D8A97v83jQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 glass hover:border-indigo-500/60 text-white font-semibold px-5 py-3 rounded-xl transition">
+          <a href="https://discord.com/invite/D8A97v83jQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 glass glass-hover text-white font-semibold px-5 py-3 rounded-xl transition">
             <i class="fa-brands fa-discord text-indigo-400"></i>
             Entrar no Discord
           </a>
         </div>
-        <p id="server-status-detail" class="text-xs text-slate-500 mt-4"></p>
+        <p id="server-status-detail" class="text-xs text-zinc-500 mt-4 h-4"></p>
       </div>
     </section>
 
@@ -120,36 +178,39 @@
     <section id="eventos" class="py-12 px-4">
       <div class="max-w-5xl mx-auto">
         <h2 class="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3">
-          <i class="fa-regular fa-calendar text-indigo-400"></i>
+          <img src="https://minecraft.wiki/images/Invicon_Yellow_Firework_Star.png?f8a02" alt="" class="w-6 h-6 mc-pixel" />
           Eventos
         </h2>
 
         <div class="grid md:grid-cols-2 gap-4">
           <!-- Ano Novo -->
-          <div class="glass rounded-2xl p-6 border border-indigo-500/30">
+          <div class="glass rounded-2xl p-6 border border-white/15">
             <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300">Destaque</span>
-              <span class="text-xs text-slate-400">03/01/2027 • 18:00 (Brasília)</span>
+              <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 text-white">Destaque</span>
+              <span class="text-xs text-zinc-400">03/01/2027 • 18:00 (Brasília)</span>
             </div>
-            <h3 class="text-xl font-bold text-white mb-2">Evento de Ano Novo</h3>
-            <p class="text-sm text-slate-400 mb-5">Prepara-te para a virada especial da comunidade no StarFull.</p>
+            <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
+              <img src="https://minecraft.wiki/images/Nether_Star.gif?fb01f" alt="" class="w-5 h-5 mc-pixel" />
+              Evento de Ano Novo
+            </h3>
+            <p class="text-sm text-zinc-400 mb-5">Prepare-se para a comemoração especial da comunidade no StarFull.</p>
 
             <div id="countdown" class="grid grid-cols-4 gap-2 text-center">
-              <div class="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800">
-                <div id="cd-days" class="text-xl md:text-2xl font-bold text-indigo-400">--</div>
-                <div class="text-[11px] text-slate-400">dias</div>
+              <div class="bg-black/60 rounded-xl p-2.5 border border-white/10">
+                <div id="cd-days" class="text-xl md:text-2xl font-bold text-white font-mono">--</div>
+                <div class="text-[11px] text-zinc-400">dias</div>
               </div>
-              <div class="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800">
-                <div id="cd-hours" class="text-xl md:text-2xl font-bold text-indigo-400">--</div>
-                <div class="text-[11px] text-slate-400">horas</div>
+              <div class="bg-black/60 rounded-xl p-2.5 border border-white/10">
+                <div id="cd-hours" class="text-xl md:text-2xl font-bold text-white font-mono">--</div>
+                <div class="text-[11px] text-zinc-400">horas</div>
               </div>
-              <div class="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800">
-                <div id="cd-mins" class="text-xl md:text-2xl font-bold text-indigo-400">--</div>
-                <div class="text-[11px] text-slate-400">min</div>
+              <div class="bg-black/60 rounded-xl p-2.5 border border-white/10">
+                <div id="cd-mins" class="text-xl md:text-2xl font-bold text-white font-mono">--</div>
+                <div class="text-[11px] text-zinc-400">min</div>
               </div>
-              <div class="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800">
-                <div id="cd-secs" class="text-xl md:text-2xl font-bold text-indigo-400">--</div>
-                <div class="text-[11px] text-slate-400">seg</div>
+              <div class="bg-black/60 rounded-xl p-2.5 border border-white/10">
+                <div id="cd-secs" class="text-xl md:text-2xl font-bold text-white font-mono">--</div>
+                <div class="text-[11px] text-zinc-400">seg</div>
               </div>
             </div>
           </div>
@@ -158,15 +219,15 @@
           <div class="glass rounded-2xl p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">Todos os dias</span>
-                <span class="text-xs text-slate-400">17:50 (Brasília)</span>
+                <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">Todos os dias</span>
+                <span class="text-xs text-zinc-400">17:50 (Brasília)</span>
               </div>
               <h3 class="text-xl font-bold text-white mb-2">Eventos Diários</h3>
-              <p class="text-sm text-slate-400 mb-4">
-                Todos os dias às <strong class="text-white">17:50</strong> há eventos e dinâmicas para a malta. Fica atento aos avisos do Discord para não perderes.
+              <p class="text-sm text-zinc-400 mb-4">
+                Todos os dias às <strong class="text-white">17:50</strong> rolam eventos e dinâmicas para a galera. Fique de olho nos avisos do Discord para não perder.
               </p>
             </div>
-            <a href="https://discord.com/invite/D8A97v83jQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+            <a href="https://discord.com/invite/D8A97v83jQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/10 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
               <i class="fa-brands fa-discord text-indigo-400"></i>
               Ver avisos no Discord
             </a>
@@ -179,119 +240,330 @@
     <section id="ferramentas" class="py-12 px-4">
       <div class="max-w-5xl mx-auto">
         <h2 class="text-2xl md:text-3xl font-bold text-white mb-2 flex items-center gap-3">
-          <i class="fa-solid fa-screwdriver-wrench text-indigo-400"></i>
-          Ferramentas para Players
+          <img src="https://minecraft.wiki/images/Obsidian_JE3_BE2.png?0a8ae" alt="" class="w-7 h-7 mc-pixel rounded-md" />
+          Central de Ferramentas Survival
         </h2>
-        <p class="text-slate-400 text-sm mb-6">Tudo rápido e leve, direto no teu navegador.</p>
+        <p class="text-zinc-400 text-sm mb-6">Tudo que você precisa para construir, minerar e otimizar farms direto pelo navegador.</p>
 
         <!-- Abas -->
         <div class="flex flex-wrap gap-2 mb-6">
-          <button onclick="abrirAba('tab-nether', this)" class="tab-btn active px-4 py-2 rounded-xl text-sm font-semibold border border-slate-700 bg-slate-900/70 text-slate-300 transition">
+          <button onclick="abrirAba('tab-nether', this)" class="tab-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 bg-zinc-900/80 text-zinc-300 hover:border-white/25 transition inline-flex items-center gap-2">
+            <img src="https://minecraft.wiki/images/Netherrack_JE4_BE2.png?8a940" alt="" class="w-4 h-4 mc-pixel" />
             Nether ↔ Overworld
           </button>
-          <button onclick="abrirAba('tab-packs', this)" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold border border-slate-700 bg-slate-900/70 text-slate-300 transition">
+          <button onclick="abrirAba('tab-packs', this)" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 bg-zinc-900/80 text-zinc-300 hover:border-white/25 transition">
             Packs &amp; Shulkers
           </button>
-          <button onclick="abrirAba('tab-circulo', this)" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold border border-slate-700 bg-slate-900/70 text-slate-300 transition">
+          <button onclick="abrirAba('tab-circulo', this)" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 bg-zinc-900/80 text-zinc-300 hover:border-white/25 transition">
             Gerador de Círculos
           </button>
-          <button onclick="abrirAba('tab-checklist', this)" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold border border-slate-700 bg-slate-900/70 text-slate-300 transition">
+          <button onclick="abrirAba('tab-checklist', this)" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 bg-zinc-900/80 text-zinc-300 hover:border-white/25 transition">
             Checklist de Farm
+          </button>
+          <button onclick="abrirAba('tab-fornalha', this)" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 bg-zinc-900/80 text-zinc-300 hover:border-white/25 transition">
+            Fornalha &amp; Combustível
+          </button>
+          <button onclick="abrirAba('tab-minerios', this)" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 bg-zinc-900/80 text-zinc-300 hover:border-white/25 transition">
+            Camadas (Minérios)
+          </button>
+          <button onclick="abrirAba('tab-chunks', this)" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 bg-zinc-900/80 text-zinc-300 hover:border-white/25 transition">
+            Chunks &amp; Spawn
+          </button>
+          <button onclick="abrirAba('tab-ticks', this)" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 bg-zinc-900/80 text-zinc-300 hover:border-white/25 transition">
+            Ticks ↔ Tempo
+          </button>
+          <button onclick="abrirAba('tab-lua', this)" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 bg-zinc-900/80 text-zinc-300 hover:border-white/25 transition">
+            Fase da Lua
           </button>
         </div>
 
         <!-- Aba 1: Nether <-> Overworld -->
         <div id="tab-nether" class="tab-panel glass rounded-2xl p-6">
-          <h3 class="text-lg font-bold text-white mb-1">Calculadora Nether ↔ Overworld</h3>
-          <p class="text-xs text-slate-400 mb-5">Escreve em qualquer lado para converter X e Z automaticamente (proporção 1:8).</p>
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+            <div class="flex items-center gap-3">
+              <img src="https://minecraft.wiki/images/Obsidian_JE3_BE2.png?0a8ae" alt="Obsidiana" class="w-10 h-10 mc-pixel rounded-lg border border-white/10" />
+              <div>
+                <h3 class="text-lg font-bold text-white mb-0.5">Calculadora Nether ↔ Overworld</h3>
+                <p class="text-xs text-zinc-400">Digite em qualquer lado para converter X e Z automaticamente (proporção 1:8).</p>
+              </div>
+            </div>
+            <button onclick="limparNether()" class="text-xs text-zinc-400 hover:text-white border border-white/10 px-3 py-1.5 rounded-lg transition">Limpar</button>
+          </div>
           <div class="grid sm:grid-cols-2 gap-6">
-            <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800">
-              <div class="text-sm font-semibold text-emerald-400 mb-3"><i class="fa-solid fa-earth-americas mr-1"></i> Overworld</div>
+            <div class="bg-black/50 rounded-xl p-4 border border-white/10">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-sm font-semibold text-emerald-400"><i class="fa-solid fa-earth-americas mr-1.5"></i>Overworld</span>
+                <button onclick="copiarCoords('ow')" class="text-xs text-zinc-400 hover:text-white transition"><i class="fa-regular fa-copy mr-1"></i>Copiar</button>
+              </div>
               <div class="grid grid-cols-2 gap-3">
-                <label class="text-xs text-slate-400">X
-                  <input id="ow-x" type="number" oninput="syncFromOverworld()" placeholder="ex: 800" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-indigo-500" />
+                <label class="text-xs text-zinc-400">X
+                  <input id="ow-x" type="number" oninput="syncFromOverworld()" placeholder="ex: 800" class="mt-1 w-full bg-zinc-950 border border-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-white/40" />
                 </label>
-                <label class="text-xs text-slate-400">Z
-                  <input id="ow-z" type="number" oninput="syncFromOverworld()" placeholder="ex: -400" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-indigo-500" />
+                <label class="text-xs text-zinc-400">Z
+                  <input id="ow-z" type="number" oninput="syncFromOverworld()" placeholder="ex: -400" class="mt-1 w-full bg-zinc-950 border border-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-white/40" />
                 </label>
               </div>
             </div>
 
-            <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800">
-              <div class="text-sm font-semibold text-rose-400 mb-3"><i class="fa-solid fa-fire mr-1"></i> Nether</div>
+            <div class="bg-black/50 rounded-xl p-4 border border-white/10">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-sm font-semibold text-rose-400 inline-flex items-center gap-1.5">
+                  <img src="https://minecraft.wiki/images/Netherrack_JE4_BE2.png?8a940" alt="Netherrack" class="w-4 h-4 mc-pixel" />
+                  Nether
+                </span>
+                <button onclick="copiarCoords('nt')" class="text-xs text-zinc-400 hover:text-white transition"><i class="fa-regular fa-copy mr-1"></i>Copiar</button>
+              </div>
               <div class="grid grid-cols-2 gap-3">
-                <label class="text-xs text-slate-400">X
-                  <input id="nt-x" type="number" oninput="syncFromNether()" placeholder="ex: 100" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-indigo-500" />
+                <label class="text-xs text-zinc-400">X
+                  <input id="nt-x" type="number" oninput="syncFromNether()" placeholder="ex: 100" class="mt-1 w-full bg-zinc-950 border border-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-white/40" />
                 </label>
-                <label class="text-xs text-slate-400">Z
-                  <input id="nt-z" type="number" oninput="syncFromNether()" placeholder="ex: -50" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-indigo-500" />
+                <label class="text-xs text-zinc-400">Z
+                  <input id="nt-z" type="number" oninput="syncFromNether()" placeholder="ex: -50" class="mt-1 w-full bg-zinc-950 border border-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-white/40" />
                 </label>
               </div>
             </div>
           </div>
+          <p id="nether-feedback" class="text-xs text-emerald-400 h-4 mt-3"></p>
         </div>
 
         <!-- Aba 2: Conversor de Packs / Shulkers -->
         <div id="tab-packs" class="tab-panel hidden glass rounded-2xl p-6">
-          <h3 class="text-lg font-bold text-white mb-1">Conversor de Packs &amp; Shulkers</h3>
-          <p class="text-xs text-slate-400 mb-5">Introduz a quantidade total de blocos ou itens para saberes quanto espaço vais precisar.</p>
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+            <div>
+              <h3 class="text-lg font-bold text-white mb-1">Conversor de Packs &amp; Shulkers</h3>
+              <p class="text-xs text-zinc-400">Digite a quantidade total de blocos ou itens para saber quanto espaço vai precisar.</p>
+            </div>
+            <button onclick="copiarResumoPacks()" class="text-xs text-zinc-400 hover:text-white border border-white/10 px-3 py-1.5 rounded-lg transition"><i class="fa-regular fa-copy mr-1"></i>Copiar resumo</button>
+          </div>
           <div class="flex flex-wrap items-end gap-4 mb-6">
-            <label class="text-xs text-slate-400 flex-1 min-w-[180px]">Quantidade de itens
-              <input id="pack-total" type="number" min="0" value="1728" oninput="calcularPacks()" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-indigo-500" />
+            <label class="text-xs text-zinc-400 flex-1 min-w-[180px]">Quantidade de itens
+              <input id="pack-total" type="number" min="0" value="1728" oninput="calcularPacks()" class="mt-1 w-full bg-zinc-950 border border-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-white/40" />
             </label>
-            <label class="text-xs text-slate-400">Tamanho do pack
-              <select id="pack-size" onchange="calcularPacks()" class="mt-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-indigo-500">
+            <label class="text-xs text-zinc-400">Tamanho do pack
+              <select id="pack-size" onchange="calcularPacks()" class="mt-1 bg-zinc-950 border border-white/10 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-white/40">
                 <option value="64" selected>64 (blocos/itens)</option>
                 <option value="16">16 (pérola/placa/balde)</option>
+                <option value="1">1 (não empilhável)</option>
               </select>
             </label>
           </div>
           <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
-            <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800">
-              <div id="res-packs" class="text-xl font-bold text-indigo-400">27</div>
-              <div class="text-xs text-slate-400 mt-1">Packs</div>
+            <div class="bg-black/50 rounded-xl p-4 border border-white/10">
+              <div id="res-packs" class="text-xl font-bold text-white font-mono">27</div>
+              <div class="text-xs text-zinc-400 mt-1">Packs</div>
             </div>
-            <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800">
-              <div id="res-resto" class="text-xl font-bold text-slate-200">0</div>
-              <div class="text-xs text-slate-400 mt-1">Soltos</div>
+            <div class="bg-black/50 rounded-xl p-4 border border-white/10">
+              <div id="res-resto" class="text-xl font-bold text-zinc-200 font-mono">0</div>
+              <div class="text-xs text-zinc-400 mt-1">Soltos</div>
             </div>
-            <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800">
-              <div id="res-shulkers" class="text-xl font-bold text-emerald-400">1.00</div>
-              <div class="text-xs text-slate-400 mt-1">Shulkers / Baú</div>
+            <div class="bg-black/50 rounded-xl p-4 border border-white/10">
+              <div id="res-shulkers" class="text-xl font-bold text-emerald-400 font-mono">1.00</div>
+              <div class="text-xs text-zinc-400 mt-1">Shulkers / Baú</div>
             </div>
-            <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800">
-              <div id="res-duplos" class="text-xl font-bold text-amber-400">0.50</div>
-              <div class="text-xs text-slate-400 mt-1">Baús Duplos</div>
+            <div class="bg-black/50 rounded-xl p-4 border border-white/10">
+              <div id="res-duplos" class="text-xl font-bold text-amber-400 font-mono">0.50</div>
+              <div class="text-xs text-zinc-400 mt-1">Baús Duplos</div>
             </div>
           </div>
+          <p id="packs-feedback" class="text-xs text-emerald-400 h-4 mt-3"></p>
         </div>
 
-        <!-- Aba 3: Gerador de Círculos -->
+        <!-- Aba 3: Gerador de Círculos + Altura -->
         <div id="tab-circulo" class="tab-panel hidden glass rounded-2xl p-6">
-          <h3 class="text-lg font-bold text-white mb-1">Gerador de Círculos (Pixel Art)</h3>
-          <p class="text-xs text-slate-400 mb-4">Ideal para torres, cúpulas, arenas e farms redondas.</p>
-          <div class="flex flex-wrap items-center gap-4 mb-5">
-            <label class="text-sm text-slate-300 flex items-center gap-3">
-              Diâmetro: <strong id="circle-diam-label" class="text-indigo-400 font-mono">11</strong>
-              <input id="circle-diam" type="range" min="3" max="25" value="11" oninput="desenharCirculo()" class="accent-indigo-500 w-40" />
+          <h3 class="text-lg font-bold text-white mb-1">Gerador de Círculos &amp; Cálculo de Altura</h3>
+          <p class="text-xs text-zinc-400 mb-4">Ideal para torres, cúpulas, arenas e farms redondas. Informe a altura para calcular os blocos totais.</p>
+          <div class="flex flex-wrap items-center gap-5 mb-5">
+            <label class="text-sm text-zinc-300 flex items-center gap-3">
+              Diâmetro: <strong id="circle-diam-label" class="text-white font-mono">11</strong>
+              <input id="circle-diam" type="range" min="3" max="25" value="11" oninput="desenharCirculo()" class="accent-white w-36 sm:w-40" />
             </label>
-            <span id="circle-count" class="text-xs text-slate-400"></span>
+            <label class="text-xs text-zinc-300 inline-flex items-center gap-2">
+              Altura (blocos):
+              <input id="circle-height" type="number" min="1" max="384" value="1" oninput="desenharCirculo()" class="w-20 bg-zinc-950 border border-white/15 rounded-lg px-2.5 py-1.5 text-white font-mono text-sm focus:outline-none focus:border-white/40" />
+            </label>
+            <label class="text-xs text-zinc-300 inline-flex items-center gap-2 cursor-pointer">
+              <input id="circle-filled" type="checkbox" onchange="desenharCirculo()" class="accent-white w-4 h-4" />
+              Preenchido
+            </label>
           </div>
-          <div class="overflow-auto bg-slate-950/80 border border-slate-800 rounded-xl p-4 flex justify-center">
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center mb-5">
+            <div class="bg-black/50 rounded-xl p-3 border border-white/10">
+              <div id="circle-layer-blocks" class="text-lg font-bold text-white font-mono">0</div>
+              <div class="text-[11px] text-zinc-400">Blocos / camada</div>
+            </div>
+            <div class="bg-black/50 rounded-xl p-3 border border-white/10">
+              <div id="circle-total-blocks" class="text-lg font-bold text-indigo-300 font-mono">0</div>
+              <div class="text-[11px] text-zinc-400">Total (× altura)</div>
+            </div>
+            <div class="bg-black/50 rounded-xl p-3 border border-white/10">
+              <div id="circle-total-packs" class="text-lg font-bold text-emerald-400 font-mono">0</div>
+              <div class="text-[11px] text-zinc-400">Packs (64)</div>
+            </div>
+            <div class="bg-black/50 rounded-xl p-3 border border-white/10">
+              <div id="circle-total-shulkers" class="text-lg font-bold text-amber-400 font-mono">0.00</div>
+              <div class="text-[11px] text-zinc-400">Shulkers</div>
+            </div>
+          </div>
+
+          <div class="overflow-auto bg-black/70 border border-white/10 rounded-xl p-4 flex justify-center">
             <div id="circle-grid" class="grid gap-[2px]"></div>
           </div>
         </div>
 
         <!-- Aba 4: Checklist de Farm / Projeto -->
         <div id="tab-checklist" class="tab-panel hidden glass rounded-2xl p-6">
-          <h3 class="text-lg font-bold text-white mb-1">Checklist de Farm / Projeto</h3>
-          <p class="text-xs text-slate-400 mb-4">Tudo o que adicionares fica guardado automaticamente no teu navegador.</p>
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div>
+              <h3 class="text-lg font-bold text-white mb-1">Checklist de Farm / Projeto</h3>
+              <p class="text-xs text-zinc-400">Tudo o que você adicionar fica salvo automaticamente no seu navegador.</p>
+            </div>
+            <button onclick="limparConcluidos()" class="text-xs text-zinc-400 hover:text-white border border-white/10 px-3 py-1.5 rounded-lg transition">Limpar concluídos</button>
+          </div>
+
+          <div class="mb-4">
+            <div class="flex justify-between text-xs text-zinc-400 mb-1.5">
+              <span>Progresso</span>
+              <span id="check-progress-text" class="font-mono">0/0</span>
+            </div>
+            <div class="w-full h-2 bg-zinc-900 rounded-full overflow-hidden border border-white/5">
+              <div id="check-progress-bar" class="h-full bg-white transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
           <form onsubmit="adicionarItem(event)" class="flex gap-2 mb-4">
-            <input id="check-input" type="text" placeholder="Ex: 5 packs de vidro, 12 funis..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500" />
-            <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-4 py-2 rounded-xl transition">Adicionar</button>
+            <input id="check-input" type="text" placeholder="Ex: 5 packs de vidro, 12 funis..." class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/40" />
+            <button type="submit" class="bg-white hover:bg-zinc-200 text-zinc-950 text-sm font-semibold px-4 py-2 rounded-xl transition">Adicionar</button>
           </form>
           <ul id="check-list" class="space-y-2"></ul>
-          <p id="check-empty" class="text-xs text-slate-500 italic">Nenhum item na lista ainda.</p>
+          <p id="check-empty" class="text-xs text-zinc-500 italic">Nenhum item na lista ainda.</p>
+        </div>
+
+        <!-- Aba 5: Fornalha & Combustível -->
+        <div id="tab-fornalha" class="tab-panel hidden glass rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-white mb-1">Calculadora de Fornalha &amp; Combustível</h3>
+          <p class="text-xs text-zinc-400 mb-5">Descubra quanto combustível você precisa para assar ou fundir seus itens.</p>
+          <div class="grid sm:grid-cols-2 gap-4 mb-5">
+            <label class="text-xs text-zinc-400">Quantidade de itens para assar
+              <input id="smelt-items" type="number" min="1" value="64" oninput="calcularFornalha()" class="mt-1 w-full bg-zinc-950 border border-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-white/40" />
+            </label>
+            <label class="text-xs text-zinc-400">Tipo de combustível
+              <select id="smelt-fuel" onchange="calcularFornalha()" class="mt-1 w-full bg-zinc-950 border border-white/10 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-white/40">
+                <option value="8" selected>Carvão / Carvão Vegetal (8 itens)</option>
+                <option value="80">Bloco de Carvão (80 itens)</option>
+                <option value="12">Vara de Blaze (12 itens)</option>
+                <option value="100">Balde de Lava (100 itens)</option>
+                <option value="20">Bloco de Alga Seca (20 itens)</option>
+                <option value="1.5">Tábuas / Troncos (1,5 itens)</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-black/50 rounded-xl p-4 border border-white/10">
+              <div id="smelt-needed" class="text-xl font-bold text-white font-mono">8</div>
+              <div class="text-xs text-zinc-400 mt-1">Combustível necessário</div>
+            </div>
+            <div class="bg-black/50 rounded-xl p-4 border border-white/10">
+              <div id="smelt-time-normal" class="text-xl font-bold text-amber-400 font-mono">10m 40s</div>
+              <div class="text-xs text-zinc-400 mt-1">Fornalha normal</div>
+            </div>
+            <div class="bg-black/50 rounded-xl p-4 border border-white/10">
+              <div id="smelt-time-fast" class="text-xl font-bold text-emerald-400 font-mono">5m 20s</div>
+              <div class="text-xs text-zinc-400 mt-1">Alto-forno / Defumador</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aba 6: Guia de Camadas (Minérios) -->
+        <div id="tab-minerios" class="tab-panel hidden glass rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-white mb-1">Melhores Camadas para Mineração (1.18+)</h3>
+          <p class="text-xs text-zinc-400 mb-4">Referência rápida da altura Y ideal para cada minério no Overworld e no Nether.</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-white/10 text-zinc-400 text-xs uppercase">
+                  <th class="py-2.5 pr-4">Minério</th>
+                  <th class="py-2.5 pr-4">Melhor Camada (Y)</th>
+                  <th class="py-2.5">Observação</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/5 text-zinc-200">
+                <tr><td class="py-2.5 pr-4 font-medium">Diamante</td><td class="py-2.5 pr-4 font-mono text-cyan-300">-59</td><td class="py-2.5 text-zinc-400 text-xs">Logo acima da bedrock (evite lava no -54)</td></tr>
+                <tr><td class="py-2.5 pr-4 font-medium">Detritos Ancestrais</td><td class="py-2.5 pr-4 font-mono text-amber-300">15</td><td class="py-2.5 text-zinc-400 text-xs">No Nether (use camas ou TNT com cuidado)</td></tr>
+                <tr><td class="py-2.5 pr-4 font-medium">Ferro</td><td class="py-2.5 pr-4 font-mono text-zinc-100">16 / 232</td><td class="py-2.5 text-zinc-400 text-xs">16 em cavernas normais ou 232 em montanhas</td></tr>
+                <tr><td class="py-2.5 pr-4 font-medium">Ouro</td><td class="py-2.5 pr-4 font-mono text-yellow-300">-16</td><td class="py-2.5 text-zinc-400 text-xs">Bioma Mesa (Badlands) tem mais ouro na superfície</td></tr>
+                <tr><td class="py-2.5 pr-4 font-medium">Redstone</td><td class="py-2.5 pr-4 font-mono text-rose-400">-59</td><td class="py-2.5 text-zinc-400 text-xs">Mais comum nas camadas bem profundas</td></tr>
+                <tr><td class="py-2.5 pr-4 font-medium">Lápis-Lazúli</td><td class="py-2.5 pr-4 font-mono text-blue-400">0</td><td class="py-2.5 text-zinc-400 text-xs">Pico próximo à camada 0</td></tr>
+                <tr><td class="py-2.5 pr-4 font-medium">Carvão</td><td class="py-2.5 pr-4 font-mono text-zinc-300">96</td><td class="py-2.5 text-zinc-400 text-xs">Abundante em montanhas e morros</td></tr>
+                <tr><td class="py-2.5 pr-4 font-medium">Cobre</td><td class="py-2.5 pr-4 font-mono text-orange-400">48</td><td class="py-2.5 text-zinc-400 text-xs">Cavernas de espeleotema têm muito mais</td></tr>
+                <tr><td class="py-2.5 pr-4 font-medium">Esmeralda</td><td class="py-2.5 pr-4 font-mono text-emerald-400">236</td><td class="py-2.5 text-zinc-400 text-xs">Apenas em biomas de montanha</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Aba 7: Chunks & Spawn -->
+        <div id="tab-chunks" class="tab-panel hidden glass rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-white mb-1">Calculadora de Chunks &amp; Raios de Spawn</h3>
+          <p class="text-xs text-zinc-400 mb-5">Digite suas coordenadas X e Z para descobrir o chunk exato e as bordas dele.</p>
+          <div class="grid grid-cols-2 gap-4 max-w-sm mb-5">
+            <label class="text-xs text-zinc-400">X
+              <input id="chunk-x" type="number" value="0" oninput="calcularChunk()" class="mt-1 w-full bg-zinc-950 border border-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-white/40" />
+            </label>
+            <label class="text-xs text-zinc-400">Z
+              <input id="chunk-z" type="number" value="0" oninput="calcularChunk()" class="mt-1 w-full bg-zinc-950 border border-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-white/40" />
+            </label>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 mb-5">
+            <div class="bg-black/50 rounded-xl p-4 border border-white/10">
+              <div class="text-xs text-zinc-400 mb-1">Chunk atual</div>
+              <div id="chunk-coord" class="font-mono text-lg font-bold text-white">X: 0, Z: 0</div>
+            </div>
+            <div class="bg-black/50 rounded-xl p-4 border border-white/10">
+              <div class="text-xs text-zinc-400 mb-1">Bordas (blocos)</div>
+              <div id="chunk-bounds" class="font-mono text-sm font-semibold text-zinc-200">X: 0..15 • Z: 0..15</div>
+            </div>
+          </div>
+          <div class="bg-black/40 rounded-xl p-4 border border-white/10 text-xs text-zinc-300 space-y-1.5">
+            <div><strong class="text-white">Spawner de mobs:</strong> só ativa se o player estiver a até <span class="font-mono text-emerald-400">16 blocos</span>.</div>
+            <div><strong class="text-white">Spawn natural de mobs hostis:</strong> entre <span class="font-mono text-emerald-400">24 e 128 blocos</span> do player.</div>
+            <div><strong class="text-white">Despawn instantâneo:</strong> acima de <span class="font-mono text-rose-400">128 blocos</span> do player (sem nametag).</div>
+          </div>
+        </div>
+
+        <!-- Aba 8: Ticks <-> Tempo -->
+        <div id="tab-ticks" class="tab-panel hidden glass rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-white mb-1">Conversor de Ticks ↔ Tempo</h3>
+          <p class="text-xs text-zinc-400 mb-5">Útil para timers de redstone e farms (no Minecraft, 20 ticks = 1 segundo).</p>
+          <div class="grid sm:grid-cols-2 gap-4 mb-4">
+            <label class="text-xs text-zinc-400">Game Ticks
+              <input id="tick-input" type="number" min="0" value="24000" oninput="syncFromTicks()" class="mt-1 w-full bg-zinc-950 border border-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-white/40" />
+            </label>
+            <label class="text-xs text-zinc-400">Segundos
+              <input id="sec-input" type="number" min="0" value="1200" oninput="syncFromSecs()" class="mt-1 w-full bg-zinc-950 border border-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-white/40" />
+            </label>
+          </div>
+          <div id="tick-summary" class="text-sm text-zinc-300 bg-black/50 border border-white/10 rounded-xl p-4 font-mono">
+            Equivale a: 20m 0s (1.00 dia no Minecraft)
+          </div>
+        </div>
+
+        <!-- Aba 9: Fase da Lua (Minecraft) -->
+        <div id="tab-lua" class="tab-panel hidden glass rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-white mb-1">Calculadora de Fase da Lua</h3>
+          <p class="text-xs text-zinc-400 mb-5">Digite o número do dia do mundo (tela F3 no Java) para saber a fase da lua e a taxa de spawn de Slimes no pântano.</p>
+          <div class="flex flex-wrap items-end gap-4 mb-5">
+            <label class="text-xs text-zinc-400 min-w-[180px]">Dia atual no Minecraft
+              <input id="moon-day" type="number" min="0" value="0" oninput="calcularLua()" class="mt-1 w-full bg-zinc-950 border border-white/10 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-white/40" />
+            </label>
+          </div>
+          <div class="bg-black/50 rounded-xl p-5 border border-white/10 flex flex-wrap items-center gap-4">
+            <div id="moon-icon" class="text-4xl">🌕</div>
+            <div>
+              <div id="moon-name" class="text-lg font-bold text-white">Lua Cheia</div>
+              <div id="moon-slime" class="text-xs text-emerald-400 mt-0.5">Melhor noite para farmar Slime no pântano (chance máxima).</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -300,47 +572,47 @@
     <section id="faq" class="py-12 px-4">
       <div class="max-w-3xl mx-auto">
         <h2 class="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3">
-          <i class="fa-regular fa-circle-question text-indigo-400"></i>
+          <i class="fa-regular fa-circle-question text-zinc-300"></i>
           Dúvidas Frequentes
         </h2>
         <div class="space-y-3">
           <details class="glass rounded-xl p-4 group">
             <summary class="font-semibold text-white cursor-pointer flex justify-between items-center list-none">
-              Como entro pelo telemóvel (Bedrock)?
-              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
+              Como entro pelo celular (Bedrock)?
+              <i class="fa-solid fa-chevron-down text-xs text-zinc-400 group-open:rotate-180 transition"></i>
             </summary>
-            <p class="text-sm text-slate-400 mt-3">Clica no botão "Abrir no Bedrock" no topo do site ou adiciona manualmente com o IP <code class="text-indigo-300">starfull.mcsh.gg</code> e a porta <code class="text-indigo-300">19132</code>.</p>
+            <p class="text-sm text-zinc-400 mt-3">Clique no botão "Abrir no Bedrock" no topo do site ou adicione manualmente com o IP <code class="text-white">starfull.mcsh.gg</code> e a porta <code class="text-white">19132</code>.</p>
           </details>
           <details class="glass rounded-xl p-4 group">
             <summary class="font-semibold text-white cursor-pointer flex justify-between items-center list-none">
-              Dá para jogar no PC (Java) e no telemóvel juntos?
-              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
+              Dá para jogar no PC (Java) e no celular juntos?
+              <i class="fa-solid fa-chevron-down text-xs text-zinc-400 group-open:rotate-180 transition"></i>
             </summary>
-            <p class="text-sm text-slate-400 mt-3">Sim! O StarFull tem suporte Java + Bedrock usando o mesmo endereço <code class="text-indigo-300">starfull.mcsh.gg</code>.</p>
+            <p class="text-sm text-zinc-400 mt-3">Sim! O StarFull tem suporte Java + Bedrock usando o mesmo endereço <code class="text-white">starfull.mcsh.gg</code>.</p>
           </details>
           <details class="glass rounded-xl p-4 group">
             <summary class="font-semibold text-white cursor-pointer flex justify-between items-center list-none">
               Onde vejo os avisos e regras do servidor?
-              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
+              <i class="fa-solid fa-chevron-down text-xs text-zinc-400 group-open:rotate-180 transition"></i>
             </summary>
-            <p class="text-sm text-slate-400 mt-3">Todas as regras, atualizações e avisos dos eventos saem primeiro no nosso servidor oficial do Discord.</p>
+            <p class="text-sm text-zinc-400 mt-3">Todas as regras, atualizações e avisos dos eventos saem primeiro no nosso servidor oficial do Discord.</p>
           </details>
           <details class="glass rounded-xl p-4 group">
             <summary class="font-semibold text-white cursor-pointer flex justify-between items-center list-none">
-              A minha checklist de farm desaparece se fechar o separador?
-              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
+              Meu checklist de farm some se eu fechar a aba?
+              <i class="fa-solid fa-chevron-down text-xs text-zinc-400 group-open:rotate-180 transition"></i>
             </summary>
-            <p class="text-sm text-slate-400 mt-3">Não. Fica guardada no armazenamento local do teu próprio navegador (desde que não limpes os dados do site).</p>
+            <p class="text-sm text-zinc-400 mt-3">Não. Ele fica salvo no armazenamento local do seu próprio navegador (desde que você não limpe os dados do site).</p>
           </details>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-slate-800/80 py-8 px-4 mt-8">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+  <footer class="border-t border-white/10 py-8 px-4 mt-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-400">
       <div class="flex items-center gap-2">
-        <img src="https://cdn.discordapp.com/icons/1556361913003155578/651e54690e20f6c47b488b864aeeec0c.png?size=2048" alt="StarFull" class="w-6 h-6 rounded-md" />
+        <img src="https://cdn.discordapp.com/icons/1556361913003155578/651e54690e20f6c47b488b864aeeec0c.png?size=2048" alt="StarFull" class="w-6 h-6 rounded-md border border-white/15" />
         <span>StarFull • Comunidade Minecraft Java + Bedrock</span>
       </div>
       <a href="https://discord.com/invite/D8A97v83jQ" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">
@@ -351,10 +623,11 @@
 
   <script>
     // Copiar texto com fallback seguro
-    function copiarTexto(texto, feedbackId) {
-      const feedback = document.getElementById(feedbackId);
+    function copiarTexto(texto, feedbackId, mensagem = "Copiado!") {
+      const feedback = feedbackId ? document.getElementById(feedbackId) : null;
       const ok = () => {
-        feedback.textContent = "Copiado!";
+        if (!feedback) return;
+        feedback.textContent = mensagem;
         setTimeout(() => (feedback.textContent = ""), 2000);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -386,6 +659,10 @@
       }
     }
 
+    function horaAtual() {
+      return new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    }
+
     function aplicarOnline(badge, detail, online, max, versao, fonte) {
       const qtd = typeof online === "number" ? online : 0;
       const cap = typeof max === "number" && max > 0 ? max : "?";
@@ -394,88 +671,63 @@
       const partes = [];
       if (versao) partes.push(`Versão: ${versao}`);
       partes.push(`Via ${fonte}`);
+      partes.push(`Atualizado às ${horaAtual()}`);
       detail.textContent = partes.join(" • ");
     }
 
-    async function verificarStatus() {
+    async function verificarStatus(manual = false) {
       const badge = document.getElementById("server-status-badge");
       const detail = document.getElementById("server-status-detail");
+      const refreshIcon = document.getElementById("refresh-icon");
+      if (manual && refreshIcon) refreshIcon.classList.add("spinning");
 
-      // 1) Prioridade: mcapi.us (a única que respondeu online)
       try {
-        const altData = await fetchJsonComTimeout("https://mcapi.us/server/status?ip=starfull.mcsh.gg&port=19132");
-        if (altData && altData.online) {
-          aplicarOnline(
-            badge,
-            detail,
-            altData.players && altData.players.now,
-            altData.players && altData.players.max,
-            altData.server && altData.server.name,
-            "mcapi.us"
-          );
-          return;
-        }
-      } catch (_) {}
+        try {
+          const altData = await fetchJsonComTimeout("https://mcapi.us/server/status?ip=starfull.mcsh.gg&port=19132");
+          if (altData && altData.online) {
+            aplicarOnline(badge, detail, altData.players?.now, altData.players?.max, altData.server?.name, "mcapi.us");
+            return;
+          }
+        } catch (_) {}
 
-      // 2) Fallback: Java via mcsrvstat
-      try {
-        const javaData = await fetchJsonComTimeout("https://api.mcsrvstat.us/3/starfull.mcsh.gg");
-        if (javaData && javaData.online) {
-          aplicarOnline(
-            badge,
-            detail,
-            javaData.players && javaData.players.online,
-            javaData.players && javaData.players.max,
-            javaData.version || (javaData.protocol && javaData.protocol.name),
-            "Java"
-          );
-          return;
-        }
-      } catch (_) {}
+        try {
+          const javaData = await fetchJsonComTimeout("https://api.mcsrvstat.us/3/starfull.mcsh.gg");
+          if (javaData && javaData.online) {
+            aplicarOnline(badge, detail, javaData.players?.online, javaData.players?.max, javaData.version || javaData.protocol?.name, "Java");
+            return;
+          }
+        } catch (_) {}
 
-      // 3) Fallback: Bedrock (porta 19132) via mcsrvstat
-      try {
-        const bedData = await fetchJsonComTimeout("https://api.mcsrvstat.us/bedrock/3/starfull.mcsh.gg:19132");
-        if (bedData && bedData.online) {
-          aplicarOnline(
-            badge,
-            detail,
-            bedData.players && bedData.players.online,
-            bedData.players && bedData.players.max,
-            bedData.version,
-            "Bedrock :19132"
-          );
-          return;
-        }
-      } catch (_) {}
+        try {
+          const bedData = await fetchJsonComTimeout("https://api.mcsrvstat.us/bedrock/3/starfull.mcsh.gg:19132");
+          if (bedData && bedData.online) {
+            aplicarOnline(badge, detail, bedData.players?.online, bedData.players?.max, bedData.version, "Bedrock :19132");
+            return;
+          }
+        } catch (_) {}
 
-      badge.className = "text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 inline-flex items-center gap-2";
-      badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Estado indisponível no momento`;
-      detail.textContent = "A API não respondeu agora — se o servidor estiver online, entra direto por starfull.mcsh.gg (porta 19132 no Bedrock).";
+        badge.className = "text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 inline-flex items-center gap-2";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Status indisponível agora`;
+        detail.textContent = `A API não respondeu às ${horaAtual()} — se estiver no ar, entre direto por starfull.mcsh.gg (porta 19132 no Bedrock).`;
+      } finally {
+        if (refreshIcon) setTimeout(() => refreshIcon.classList.remove("spinning"), 400);
+      }
     }
     verificarStatus();
-    setInterval(verificarStatus, 60000);
+    setInterval(() => verificarStatus(false), 60000);
 
     // Contador regressivo para 03/01/2027 às 18:00 (Horário de Brasília -03:00)
     const alvoEvento = new Date("2027-01-03T18:00:00-03:00").getTime();
     function atualizarCountdown() {
-      const agora = Date.now();
-      const diff = alvoEvento - agora;
+      const diff = alvoEvento - Date.now();
       if (diff <= 0) {
-        document.getElementById("cd-days").textContent = "00";
-        document.getElementById("cd-hours").textContent = "00";
-        document.getElementById("cd-mins").textContent = "00";
-        document.getElementById("cd-secs").textContent = "00";
+        ["cd-days", "cd-hours", "cd-mins", "cd-secs"].forEach(id => (document.getElementById(id).textContent = "00"));
         return;
       }
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
-      document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
-      document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
-      document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
+      document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
     }
     atualizarCountdown();
     setInterval(atualizarCountdown, 1000);
@@ -501,68 +753,102 @@
       document.getElementById("ow-x").value = x === "" ? "" : Math.round(Number(x) * 8);
       document.getElementById("ow-z").value = z === "" ? "" : Math.round(Number(z) * 8);
     }
+    function limparNether() {
+      ["ow-x", "ow-z", "nt-x", "nt-z"].forEach(id => (document.getElementById(id).value = ""));
+    }
+    function copiarCoords(tipo) {
+      const x = document.getElementById(tipo + "-x").value;
+      const z = document.getElementById(tipo + "-z").value;
+      if (x === "" && z === "") return;
+      const label = tipo === "ow" ? "Overworld" : "Nether";
+      copiarTexto(`${label}: X ${x || 0}, Z ${z || 0}`, "nether-feedback", `Coordenadas (${label}) copiadas!`);
+    }
 
     // Conversor de Packs / Shulkers
     function calcularPacks() {
       const total = Math.max(0, parseInt(document.getElementById("pack-total").value) || 0);
       const size = parseInt(document.getElementById("pack-size").value) || 64;
-      const packs = Math.floor(total / size);
-      const resto = total % size;
-      const shulkers = total / (size * 27);
-      const duplos = total / (size * 54);
-      document.getElementById("res-packs").textContent = packs;
-      document.getElementById("res-resto").textContent = resto;
-      document.getElementById("res-shulkers").textContent = shulkers.toFixed(2);
-      document.getElementById("res-duplos").textContent = duplos.toFixed(2);
+      document.getElementById("res-packs").textContent = Math.floor(total / size);
+      document.getElementById("res-resto").textContent = total % size;
+      document.getElementById("res-shulkers").textContent = (total / (size * 27)).toFixed(2);
+      document.getElementById("res-duplos").textContent = (total / (size * 54)).toFixed(2);
+    }
+    function copiarResumoPacks() {
+      const total = parseInt(document.getElementById("pack-total").value) || 0;
+      const packs = document.getElementById("res-packs").textContent;
+      const resto = document.getElementById("res-resto").textContent;
+      const shulkers = document.getElementById("res-shulkers").textContent;
+      copiarTexto(`${total} itens = ${packs} packs + ${resto} soltos (${shulkers} shulkers)`, "packs-feedback", "Resumo copiado!");
     }
     calcularPacks();
 
-    // Gerador de Círculos
+    // Gerador de Círculos + Cálculo de Altura (Cilindro)
     function desenharCirculo() {
       const d = parseInt(document.getElementById("circle-diam").value);
+      const h = Math.max(1, parseInt(document.getElementById("circle-height").value) || 1);
+      const filled = document.getElementById("circle-filled").checked;
       document.getElementById("circle-diam-label").textContent = d;
       const grid = document.getElementById("circle-grid");
       grid.innerHTML = "";
       grid.style.gridTemplateColumns = `repeat(${d}, 14px)`;
       const r = (d - 1) / 2;
-      let blocos = 0;
+      let blocosCamada = 0;
       for (let y = 0; y < d; y++) {
         for (let x = 0; x < d; x++) {
           const dist = Math.hypot(x - r, y - r);
-          const isEdge = dist <= r + 0.35 && dist >= r - 0.65;
+          const isCenter = x === Math.round(r) && y === Math.round(r) && d % 2 === 1;
+          const isActive = filled ? dist <= r + 0.35 : (dist <= r + 0.35 && dist >= r - 0.65);
           const cell = document.createElement("div");
-          cell.className = "w-[14px] h-[14px] rounded-[2px] " + (isEdge ? "bg-indigo-500" : "bg-slate-900");
-          if (isEdge) blocos++;
+          let cls = "w-[14px] h-[14px] rounded-[2px] ";
+          if (isCenter && !filled) {
+            cls += "bg-indigo-400/70";
+          } else if (isActive) {
+            cls += isCenter ? "bg-indigo-300" : "bg-zinc-100";
+            blocosCamada++;
+          } else {
+            cls += "bg-zinc-900/90";
+          }
+          cell.className = cls;
           grid.appendChild(cell);
         }
       }
-      document.getElementById("circle-count").textContent = `Aprox. ${blocos} blocos no contorno`;
+      const total = blocosCamada * h;
+      const packs = Math.ceil(total / 64);
+      const shulkers = total / (64 * 27);
+      document.getElementById("circle-layer-blocks").textContent = blocosCamada;
+      document.getElementById("circle-total-blocks").textContent = total.toLocaleString("pt-BR");
+      document.getElementById("circle-total-packs").textContent = packs;
+      document.getElementById("circle-total-shulkers").textContent = shulkers.toFixed(2);
     }
     desenharCirculo();
 
     // Checklist com localStorage
     const STORAGE_KEY = "starfull_checklist";
     let itens = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-
     function renderChecklist() {
       const ul = document.getElementById("check-list");
       const empty = document.getElementById("check-empty");
       ul.innerHTML = "";
       empty.classList.toggle("hidden", itens.length > 0);
+      let doneCount = 0;
       itens.forEach((item, i) => {
+        if (item.done) doneCount++;
         const li = document.createElement("li");
-        li.className = "flex items-center justify-between gap-3 bg-slate-900/70 border border-slate-800 rounded-xl px-3 py-2";
+        li.className = "flex items-center justify-between gap-3 bg-black/50 border border-white/10 rounded-xl px-3 py-2";
         li.innerHTML = `
-          <label class="flex items-center gap-3 cursor-pointer flex-1 text-sm ${item.done ? "line-through text-slate-500" : "text-slate-200"}">
-            <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleItem(${i})" class="accent-indigo-500 w-4 h-4" />
+          <label class="flex items-center gap-3 cursor-pointer flex-1 text-sm ${item.done ? "line-through text-zinc-500" : "text-zinc-200"}">
+            <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleItem(${i})" class="accent-white w-4 h-4" />
             <span>${item.text.replace(/</g, "&lt;")}</span>
           </label>
-          <button onclick="removerItem(${i})" class="text-slate-500 hover:text-rose-400 text-xs px-2" title="Remover">
+          <button onclick="removerItem(${i})" class="text-zinc-500 hover:text-rose-400 text-xs px-2" title="Remover">
             <i class="fa-solid fa-trash"></i>
           </button>
         `;
         ul.appendChild(li);
       });
+      const total = itens.length;
+      document.getElementById("check-progress-text").textContent = `${doneCount}/${total}`;
+      document.getElementById("check-progress-bar").style.width = total ? `${(doneCount / total) * 100}%` : "0%";
       localStorage.setItem(STORAGE_KEY, JSON.stringify(itens));
     }
     function adicionarItem(e) {
@@ -574,15 +860,77 @@
       input.value = "";
       renderChecklist();
     }
-    function toggleItem(i) {
-      itens[i].done = !itens[i].done;
-      renderChecklist();
-    }
-    function removerItem(i) {
-      itens.splice(i, 1);
-      renderChecklist();
-    }
+    function toggleItem(i) { itens[i].done = !itens[i].done; renderChecklist(); }
+    function removerItem(i) { itens.splice(i, 1); renderChecklist(); }
+    function limparConcluidos() { itens = itens.filter(item => !item.done); renderChecklist(); }
     renderChecklist();
+
+    // Fornalha & Combustível
+    function formatarSegundos(seg) {
+      const m = Math.floor(seg / 60);
+      const s = Math.round(seg % 60);
+      return m > 0 ? `${m}m ${s}s` : `${s}s`;
+    }
+    function calcularFornalha() {
+      const qtd = Math.max(0, parseInt(document.getElementById("smelt-items").value) || 0);
+      const rendimento = parseFloat(document.getElementById("smelt-fuel").value) || 8;
+      document.getElementById("smelt-needed").textContent = Math.ceil(qtd / rendimento);
+      document.getElementById("smelt-time-normal").textContent = formatarSegundos(qtd * 10);
+      document.getElementById("smelt-time-fast").textContent = formatarSegundos(qtd * 5);
+    }
+    calcularFornalha();
+
+    // Chunks
+    function calcularChunk() {
+      const x = parseInt(document.getElementById("chunk-x").value) || 0;
+      const z = parseInt(document.getElementById("chunk-z").value) || 0;
+      const cx = Math.floor(x / 16);
+      const cz = Math.floor(z / 16);
+      document.getElementById("chunk-coord").textContent = `X: ${cx}, Z: ${cz}`;
+      document.getElementById("chunk-bounds").textContent = `X: ${cx * 16}..${cx * 16 + 15} • Z: ${cz * 16}..${cz * 16 + 15}`;
+    }
+    calcularChunk();
+
+    // Ticks <-> Tempo
+    function atualizarResumoTicks(secs) {
+      const m = Math.floor(secs / 60);
+      const s = Math.round(secs % 60);
+      const dias = secs / 1200;
+      document.getElementById("tick-summary").textContent = `Equivale a: ${m}m ${s}s (${dias.toFixed(2)} dias no Minecraft)`;
+    }
+    function syncFromTicks() {
+      const t = Math.max(0, parseFloat(document.getElementById("tick-input").value) || 0);
+      const s = t / 20;
+      document.getElementById("sec-input").value = s.toFixed(2);
+      atualizarResumoTicks(s);
+    }
+    function syncFromSecs() {
+      const s = Math.max(0, parseFloat(document.getElementById("sec-input").value) || 0);
+      document.getElementById("tick-input").value = Math.round(s * 20);
+      atualizarResumoTicks(s);
+    }
+
+    // Calculadora de Fase da Lua
+    const FASES_LUA = [
+      { icon: "🌕", nome: "Lua Cheia", slime: "Melhor noite para farmar Slime no pântano (chance máxima).", cls: "text-emerald-400" },
+      { icon: "🌖", nome: "Gibosa Minguante", slime: "Boa taxa de spawn de Slimes no pântano.", cls: "text-emerald-300" },
+      { icon: "🌗", nome: "Quarto Minguante", slime: "Taxa média de spawn de Slimes no pântano.", cls: "text-amber-300" },
+      { icon: "🌘", nome: "Minguante", slime: "Taxa baixa de spawn de Slimes no pântano.", cls: "text-zinc-400" },
+      { icon: "🌑", nome: "Lua Nova", slime: "Nenhum Slime nasce no pântano nessa noite.", cls: "text-rose-400" },
+      { icon: "🌒", nome: "Crescente", slime: "Taxa baixa de spawn de Slimes no pântano.", cls: "text-zinc-400" },
+      { icon: "🌓", nome: "Quarto Crescente", slime: "Taxa média de spawn de Slimes no pântano.", cls: "text-amber-300" },
+      { icon: "🌔", nome: "Gibosa Crescente", slime: "Boa taxa de spawn de Slimes no pântano.", cls: "text-emerald-300" }
+    ];
+    function calcularLua() {
+      const dia = Math.max(0, parseInt(document.getElementById("moon-day").value) || 0);
+      const fase = FASES_LUA[dia % 8];
+      document.getElementById("moon-icon").textContent = fase.icon;
+      document.getElementById("moon-name").textContent = fase.nome;
+      const slimeEl = document.getElementById("moon-slime");
+      slimeEl.textContent = fase.slime;
+      slimeEl.className = "text-xs mt-0.5 " + fase.cls;
+    }
+    calcularLua();
   </script>
 </body>
 </html>
